@@ -1872,3 +1872,24 @@ html[dir="rtl"] .skill-pill:hover .pill-icon {
 
 .btn-icon { flex: none; }
 [dir="rtl"] .btn-icon { order: 2; }
+
+/* Night mode: the SQL code window switches to a light editor pane. Light mode is unchanged. */
+[data-theme="dark"] .query-window {
+  background: #f6f7eb;
+  color: #0a1f44;
+}
+[data-theme="dark"] .query-window .q-title { color: #0a1f44; opacity: 1; }
+[data-theme="dark"] .query-window .query-header { border-bottom-color: rgba(10, 31, 68, 0.18); }
+[data-theme="dark"] .query-window .query-code { color: #0a1f44; }
+[data-theme="dark"] .query-window .cursor { color: #0b6a86; }
+[data-theme="dark"] .query-window .sql-kw { color: #0b6a86; }
+[data-theme="dark"] .query-window .sql-str { color: #9a3412; }
+[data-theme="dark"] .query-window .sql-num { color: #0369a1; }
+[data-theme="dark"] .query-window .query-result { border-top-color: rgba(10, 31, 68, 0.25); }
+[data-theme="dark"] .query-window .q-key { color: #0b6a86; }
+[data-theme="dark"] .query-window .q-val { color: #0a1f44; }
+[data-theme="dark"] .query-window .query-status.running { color: #0a1f44; }
+[data-theme="dark"] .query-window .query-status.done { color: #15803d; }
+[data-theme="dark"] .query-window .query-footer { border-top-color: rgba(10, 31, 68, 0.18); }
+[data-theme="dark"] .query-window .query-github-link { color: #0a1f44; }
+[data-theme="dark"] .query-window .query-github-link:hover { color: #0b6a86; }
