@@ -384,7 +384,10 @@ const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightbox-img");
 const lightboxClose = document.getElementById("lightbox-close");
 
-function openLightbox(src, alt) {
+let lightboxReturnFocus = null;
+function openLightbox(src, alt, returnTo) {
+  lightboxReturnFocus = returnTo || null;
+  lightboxImg.classList.toggle("lightbox-logo", src.indexOf("logo.svg") !== -1);
   lightboxImg.src = src;
   lightboxImg.alt = alt;
   lightbox.hidden = false;
@@ -394,6 +397,11 @@ function openLightbox(src, alt) {
 function closeLightbox() {
   lightbox.hidden = true;
   lightboxImg.src = "";
+  lightboxImg.classList.remove("lightbox-logo");
+  if (lightboxReturnFocus) {
+    lightboxReturnFocus.focus();
+    lightboxReturnFocus = null;
+  }
 }
 
 lightboxClose.addEventListener("click", closeLightbox);
@@ -1160,23 +1168,17 @@ function renderTestimonials() {
 }
 renderTestimonials();
 
-// Logo: small "enlarge" effect on click/tap/keyboard (no navigation, no layout shift).
+// Logo: opens the enlarged logo in the shared lightbox (no navigation, no layout shift).
 // Back to top: smooth scroll to the top of the page.
 (function () {
   const logo = document.querySelector(".nav-logo");
   if (logo) {
     logo.addEventListener("click", (e) => {
       e.preventDefault();
-      const img = logo.querySelector("img");
-      if (!img || prefersReducedMotion) return;
-      img.classList.remove("logo-pop");
-      void img.offsetWidth;
-      img.classList.add("logo-pop");
+      closeMobileMenu();
+      if (typeof closeSearch === "function") closeSearch(false);
+      openLightbox("assets/logo.svg", "Mohammed Ragab logo", logo);
     });
-    logo.addEventListener("animationend", () => {
-      const img = logo.querySelector("img");
-      if (img) img.classList.remove("logo-pop");
-    }, true);
   }
   const btt = document.querySelector(".back-to-top");
   if (btt) {
