@@ -156,7 +156,7 @@ const TRANSLATIONS = {
     "proj.workbook": "Open the workbook",
 
     "contact.title": "Contact Me",
-    "contact.subtitle": "Have a dataset that needs clarity or an entry-level Data Analyst role? Reach out directly.",
+    "contact.subtitle": "Have a dataset that needs clarity or a Data Analyst role? Reach out directly.",
     "contact.directTitle": "Direct Contact",
     "contact.copy": "Copy",
     "contact.copied": "Copied!",
@@ -178,7 +178,7 @@ const TRANSLATIONS = {
     "contact.sent": "Opening your email client to send the message...",
 
     "footer.connectLabel": "Let's connect",
-    "footer.connectText": "Open to entry-level Data Analyst roles (full-time or internship) and small business data projects.",
+    "footer.connectText": "Open to Data Analyst roles (full-time or internship) and small business data projects.",
     "footer.whoLabel": "Who I am",
     "footer.whoText": "I'm Mohammed Ragab, a Statistics and Data Science graduate focused on data cleaning, statistical analysis and dashboards.",
     "footer.topAria": "Back to top",
@@ -341,7 +341,7 @@ const TRANSLATIONS = {
     "proj.workbook": "فتح ملف العمل",
 
     "contact.title": "تواصل معي",
-    "contact.subtitle": "هل لديك بيانات تحتاج إلى وضوح أو فرصة عمل لمحلل بيانات مبتدئ؟ تواصل معي مباشرة.",
+    "contact.subtitle": "هل لديك بيانات تحتاج إلى وضوح أو فرصة عمل لمحلل بيانات؟ تواصل معي مباشرة.",
     "contact.directTitle": "التواصل المباشر",
     "contact.copy": "نسخ",
     "contact.copied": "تم النسخ!",
@@ -363,7 +363,7 @@ const TRANSLATIONS = {
     "contact.sent": "جاري فتح تطبيق البريد الإلكتروني لإرسال الرسالة...",
 
     "footer.connectLabel": "لنتواصل",
-    "footer.connectText": "متاح لوظائف محلل بيانات للمبتدئين (دوام كامل أو تدريب) ولمشاريع البيانات للأعمال الصغيرة.",
+    "footer.connectText": "متاح لوظائف محلل بيانات (دوام كامل أو تدريب) ولمشاريع البيانات للأعمال الصغيرة.",
     "footer.whoLabel": "من أنا",
     "footer.whoText": "أنا محمد رجب، خريج إحصاء وعلوم بيانات، وأركّز على تنظيف البيانات والتحليل الإحصائي ولوحات التحكم.",
     "footer.topAria": "العودة للأعلى",
