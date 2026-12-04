@@ -1880,3 +1880,7 @@ html[dir="rtl"] .skill-pill:hover .pill-icon {
 [data-theme="dark"] .query-window .query-footer { border-top-color: rgba(10, 31, 68, 0.18); }
 [data-theme="dark"] .query-window .query-github-link { color: #0a1f44; }
 [data-theme="dark"] .query-window .query-github-link:hover { color: #0b6a86; }
+
+/* Arabic: section headings slide in from 28px off to either side before they reveal.
+   In RTL the left-hand slide extends the page sideways, so clip it inside main. */
+html[dir="rtl"] main { overflow-x: clip; }
