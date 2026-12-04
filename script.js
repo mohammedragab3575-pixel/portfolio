@@ -1159,3 +1159,30 @@ function renderTestimonials() {
   });
 }
 renderTestimonials();
+
+// Logo: small "enlarge" effect on click/tap/keyboard (no navigation, no layout shift).
+// Back to top: smooth scroll to the top of the page.
+(function () {
+  const logo = document.querySelector(".nav-logo");
+  if (logo) {
+    logo.addEventListener("click", (e) => {
+      e.preventDefault();
+      const img = logo.querySelector("img");
+      if (!img || prefersReducedMotion) return;
+      img.classList.remove("logo-pop");
+      void img.offsetWidth;
+      img.classList.add("logo-pop");
+    });
+    logo.addEventListener("animationend", () => {
+      const img = logo.querySelector("img");
+      if (img) img.classList.remove("logo-pop");
+    }, true);
+  }
+  const btt = document.querySelector(".back-to-top");
+  if (btt) {
+    btt.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion ? "auto" : "smooth" });
+    });
+  }
+})();
