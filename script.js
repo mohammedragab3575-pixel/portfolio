@@ -41,7 +41,8 @@ const TRANSLATIONS = {
     "edu.gpa": "Grade: Excellent with Honors (GPA 3.88 / 4.00)",
     "edu.certBadge": "Certificates",
     "edu.certTitle": "Verified Credentials",
-    "edu.certNote": "Verified certificate cards with direct credential links will be added here once issued.",
+    "cert.issued": "Issued",
+    "cert.verify": "Verify",
 
     "skills.title": "Skills",
     "skills.tabAnalysis": "Data Analysis",
@@ -163,7 +164,8 @@ const TRANSLATIONS = {
     "edu.gpa": "التقدير: ممتاز مع مرتبة الشرف (GPA 3.88 / 4.00)",
     "edu.certBadge": "الشهادات",
     "edu.certTitle": "شهادات موثقة",
-    "edu.certNote": "سيتم إضافة بطاقات الشهادات الموثقة مع روابط التحقق المباشرة فور إصدارها.",
+    "cert.issued": "صادر في",
+    "cert.verify": "تحقق",
 
     "skills.title": "المهارات",
     "skills.tabAnalysis": "تحليل البيانات",
