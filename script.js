@@ -47,6 +47,7 @@ const TRANSLATIONS = {
     "edu.title": "Education & Certificates",
     "edu.degreeBadge": "Bachelor's Degree",
     "edu.degree": "Bachelor of Commerce (English Section)",
+    "edu.logoAlt": "Zagazig University logo",
     "edu.major": "Major: Statistics and Data Science",
     "edu.school": "Zagazig University, Egypt",
     "edu.gpa": "Grade: Excellent with Honors (GPA 3.88 / 4.00)",
@@ -235,6 +236,7 @@ const TRANSLATIONS = {
     "edu.title": "التعليم والشهادات",
     "edu.degreeBadge": "درجة البكالوريوس",
     "edu.degree": "بكالوريوس التجارة (شعبة اللغة الإنجليزية)",
+    "edu.logoAlt": "شعار جامعة الزقازيق",
     "edu.major": "التخصص: الإحصاء وعلوم البيانات",
     "edu.school": "جامعة الزقازيق، مصر",
     "edu.gpa": "التقدير: ممتاز مع مرتبة الشرف (GPA 3.88 / 4.00)",
@@ -403,6 +405,11 @@ function applyLanguage(lang) {
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (dict[key]) el.textContent = dict[key];
+  });
+
+  document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-alt");
+    if (dict[key]) el.setAttribute("alt", dict[key]);
   });
 
   const navCloseLabel = document.getElementById("nav-close");
@@ -597,7 +604,9 @@ if (copyEmailBtn) {
       await navigator.clipboard.writeText(email);
       const copyLabel = copyEmailBtn.querySelector("span");
       copyLabel.textContent = TRANSLATIONS[currentLang]["contact.copied"];
+      copyEmailBtn.classList.add("is-copied");
       setTimeout(() => {
+        copyEmailBtn.classList.remove("is-copied");
         copyLabel.textContent = TRANSLATIONS[currentLang]["contact.copy"];
       }, 2000);
     } catch {

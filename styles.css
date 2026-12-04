@@ -1962,7 +1962,8 @@ html[dir="rtl"] main { overflow-x: clip; }
 
 .ct-value {
   font-weight: 700;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
   text-align: start;
   unicode-bidi: isolate;
 }
@@ -2062,3 +2063,62 @@ html[dir="rtl"] .ct-go { transform: scaleX(-1); }
 [data-theme="dark"] .ct-icon,
 [data-theme="dark"] .ct-row .btn-copy { color: #5cc3e0; }
 [data-theme="dark"] .ct-row .btn-copy { border-color: #5cc3e0; }
+
+/* Narrow phones: the Copy button shrinks to its icon so the email gets the width. */
+.btn-copy.is-copied { background: var(--teal); color: #ffffff; }
+@media (max-width: 480px) {
+  .ct-row .btn-copy { padding: 0.5rem; }
+  .ct-row .btn-copy span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+/* Education: university mark beside the degree entry (fixed size, so the card does not grow) */
+.edu-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.edu-top-text { flex: 1; min-width: 0; }
+
+.edu-logo {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+}
+
+.edu-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Phones: the mark hangs on the card's top corner instead of taking width from the title,
+   so the degree card keeps exactly its old height and wrapping. */
+@media (max-width: 480px) {
+  .edu-card { position: relative; }
+  .edu-top { display: block; }
+  .edu-logo {
+    position: absolute;
+    top: -18px;
+    inset-inline-end: 1.1rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    padding: 4px;
+    box-shadow: var(--shadow);
+  }
+}
