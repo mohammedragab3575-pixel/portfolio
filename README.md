@@ -55,3 +55,7 @@ The search icon in the navbar searches the visible text of the page (all section
 Place these two files in `assets/` before publishing:
 1. `assets/pizza-dashboard.jpg` — Screenshot of the Pizza Delivery Performance Dashboard.
 2. `assets/Mohammed_Ragab_CV_Data_Analyst.pdf` — Resume PDF.
+
+## Cache busting on every deploy
+
+`index.html` loads `styles.css`, `projects.js`, `testimonials.js` and `script.js` with a `?v=` version (for example `?v=20261204a`). Change that value in all four places whenever any of those files changes, so phones and browsers fetch the new copy instead of an old cached one.
