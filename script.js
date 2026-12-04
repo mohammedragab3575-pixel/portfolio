@@ -9,6 +9,20 @@ const TRANSLATIONS = {
     "nav.projects": "Projects",
     "nav.contact": "Contact",
     "nav.connect": "Contact Me",
+    "search.label": "Search this page",
+    "search.placeholder": "Search this page",
+    "search.hint": "Type to search headings and text on this page.",
+    "search.none": "No matches on this page.",
+    "nav.testimonials": "Testimonials",
+    "testi.title": "Testimonials",
+    "testi.subtitle": "What people I have worked with say.",
+    "skills.tabSoft": "Soft Skills",
+    "skills.descSoft": "How I work with people and problems around the data.",
+    "skills.comm": "Communication",
+    "skills.problem": "Problem Solving",
+    "skills.detail": "Attention to Detail",
+    "skills.stake": "Working with Stakeholders",
+    "skills.present": "Presenting Findings",
 
     "hero.greeting": "Hello, I'm",
     "hero.name": "Mohammed Ragab",
@@ -135,6 +149,20 @@ const TRANSLATIONS = {
     "nav.projects": "المشاريع",
     "nav.contact": "تواصل معي",
     "nav.connect": "تواصل معي",
+    "search.label": "بحث في الصفحة",
+    "search.placeholder": "ابحث في الصفحة",
+    "search.hint": "اكتب للبحث في العناوين والنصوص داخل هذه الصفحة.",
+    "search.none": "لا توجد نتائج في هذه الصفحة.",
+    "nav.testimonials": "آراء العملاء",
+    "testi.title": "آراء العملاء",
+    "testi.subtitle": "ما يقوله من عملت معهم.",
+    "skills.tabSoft": "المهارات الشخصية",
+    "skills.descSoft": "طريقة عملي مع الناس والمشكلات المحيطة بالبيانات.",
+    "skills.comm": "التواصل",
+    "skills.problem": "حل المشكلات",
+    "skills.detail": "الدقة والاهتمام بالتفاصيل",
+    "skills.stake": "العمل مع أصحاب المصلحة",
+    "skills.present": "عرض النتائج",
 
     "hero.greeting": "مرحباً، أنا",
     "hero.name": "محمد رجب",
@@ -293,6 +321,9 @@ function applyLanguage(lang) {
 
   langToggleBtn.querySelector(".lang-label").textContent = lang === "en" ? "AR" : "EN";
   renderProjects();
+  if (typeof updateSearchLang === "function") updateSearchLang();
+  if (typeof renderTestimonials === "function") renderTestimonials();
+  if (typeof closeSkillPop === "function") closeSkillPop(false);
 }
 
 function renderProjects() {
@@ -684,3 +715,447 @@ if (!prefersReducedMotion) {
     el.classList.add("visible");
   });
 }
+
+
+// === On-page search (client-side, no backend) ===
+var searchToggleBtn = document.getElementById("search-toggle");
+var searchPanel = document.getElementById("search-panel");
+var searchInput = document.getElementById("search-input");
+var searchResultsEl = document.getElementById("search-results");
+var searchStatusEl = document.getElementById("search-status");
+const SEARCH_MAX_RESULTS = 8;
+let searchHits = [];
+let searchActive = 0;
+let searchFlashTimer = null;
+
+function searchNormalize(str) {
+  // Returns the normalised string and a map from each normalised index back to the original index.
+  let out = "";
+  const map = [];
+  let lastSpace = true;
+  for (let i = 0; i < str.length; i++) {
+    let ch = str[i];
+    if (/[\u064B-\u065F\u0670\u0640\u200B-\u200F\u202A-\u202E\u2066-\u2069]/.test(ch)) continue;
+    if (/\s/.test(ch)) {
+      if (lastSpace) continue;
+      out += " ";
+      map.push(i);
+      lastSpace = true;
+      continue;
+    }
+    lastSpace = false;
+    ch = ch.toLowerCase();
+    if ("\u0623\u0625\u0622\u0671".includes(ch)) ch = "\u0627";
+    else if (ch === "\u0649") ch = "\u064A";
+    else if (ch === "\u0629") ch = "\u0647";
+    out += ch;
+    map.push(i);
+  }
+  return { text: out, map };
+}
+
+function searchBlocks() {
+  const blocks = [];
+  const seen = new Set();
+  document.querySelectorAll("main section[id]").forEach((sec) => {
+    const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue.trim()) continue;
+      let el = node.parentElement;
+      if (!el || el.closest("script, style, svg, form, button, .btn, .hero-visual, [hidden]")) continue;
+      while (el && el !== sec && getComputedStyle(el).display === "inline") el = el.parentElement;
+      if (!el || el === sec || seen.has(el)) continue;
+      seen.add(el);
+      blocks.push({ el, sec });
+    }
+  });
+  return blocks;
+}
+
+function searchSectionLabel(sec) {
+  const link = document.querySelector('.nav-link[href="#' + sec.id + '"]');
+  if (link) return link.textContent.trim();
+  const title = sec.querySelector(".section-title, h2");
+  return title ? title.textContent.replace(/\s+/g, " ").trim() : sec.id;
+}
+
+function runSearch(query) {
+  const dict = TRANSLATIONS[currentLang];
+  const q = searchNormalize(query).text.trim();
+  searchHits = [];
+  searchActive = 0;
+  searchResultsEl.textContent = "";
+  searchInput.removeAttribute("aria-activedescendant");
+  if (q.length < 2) {
+    searchStatusEl.textContent = dict["search.hint"];
+    searchInput.setAttribute("aria-expanded", "false");
+    return;
+  }
+  const terms = q.split(" ");
+  const found = [];
+  searchBlocks().forEach((b, order) => {
+    const raw = b.el.textContent;
+    const norm = searchNormalize(raw);
+    if (!terms.every((t) => norm.text.includes(t))) return;
+    const isHeading = /^H[1-4]$/.test(b.el.tagName) || b.el.classList.contains("card-title") || b.el.classList.contains("cert-name");
+    found.push({ b, raw, norm, order, score: (isHeading ? 2 : 0) + (norm.text.startsWith(terms[0]) ? 1 : 0) });
+  });
+  found.sort((a, b) => b.score - a.score || a.order - b.order);
+  searchHits = found.slice(0, SEARCH_MAX_RESULTS);
+  if (!searchHits.length) {
+    searchStatusEl.textContent = dict["search.none"];
+    searchInput.setAttribute("aria-expanded", "false");
+    return;
+  }
+  searchStatusEl.textContent = "";
+  searchInput.setAttribute("aria-expanded", "true");
+  searchHits.forEach((hit, i) => {
+    const li = document.createElement("li");
+    li.id = "search-opt-" + i;
+    li.className = "search-result" + (i === 0 ? " active" : "");
+    li.setAttribute("role", "option");
+    li.setAttribute("aria-selected", i === 0 ? "true" : "false");
+    const where = document.createElement("span");
+    where.className = "search-result-where";
+    where.textContent = searchSectionLabel(hit.b.sec);
+    const text = document.createElement("span");
+    text.className = "search-result-text";
+    // Snippet around the first match, with every term marked.
+    const first = Math.min(...terms.map((t) => hit.norm.text.indexOf(t)));
+    const startN = Math.max(0, first - 28);
+    const start = hit.norm.map[startN] || 0;
+    const end = Math.min(hit.raw.length, start + 110);
+    const snippet = hit.raw.slice(start, end);
+    const snipNorm = searchNormalize(snippet);
+    const ranges = [];
+    terms.forEach((t) => {
+      let from = 0;
+      let idx;
+      while ((idx = snipNorm.text.indexOf(t, from)) !== -1) {
+        ranges.push([snipNorm.map[idx], (snipNorm.map[idx + t.length - 1] ?? snippet.length - 1) + 1]);
+        from = idx + t.length;
+      }
+    });
+    ranges.sort((a, b) => a[0] - b[0]);
+    let cursor = 0;
+    if (start > 0) text.appendChild(document.createTextNode("\u2026"));
+    ranges.forEach(([a, b]) => {
+      if (b <= cursor) return;
+      const from = Math.max(a, cursor);
+      if (from > cursor) text.appendChild(document.createTextNode(snippet.slice(cursor, from)));
+      const mark = document.createElement("mark");
+      mark.textContent = snippet.slice(from, b);
+      text.appendChild(mark);
+      cursor = b;
+    });
+    if (cursor < snippet.length) text.appendChild(document.createTextNode(snippet.slice(cursor)));
+    if (end < hit.raw.length) text.appendChild(document.createTextNode("\u2026"));
+    li.appendChild(where);
+    li.appendChild(text);
+    li.addEventListener("mousedown", (e) => e.preventDefault());
+    li.addEventListener("click", () => pickSearchHit(i));
+    searchResultsEl.appendChild(li);
+  });
+  searchInput.setAttribute("aria-activedescendant", "search-opt-0");
+}
+
+function setSearchActive(i) {
+  if (!searchHits.length) return;
+  searchActive = (i + searchHits.length) % searchHits.length;
+  [...searchResultsEl.children].forEach((li, idx) => {
+    const on = idx === searchActive;
+    li.classList.toggle("active", on);
+    li.setAttribute("aria-selected", on ? "true" : "false");
+    if (on) li.scrollIntoView({ block: "nearest" });
+  });
+  searchInput.setAttribute("aria-activedescendant", "search-opt-" + searchActive);
+}
+
+function openSearch() {
+  closeMobileMenu();
+  searchPanel.hidden = false;
+  searchToggleBtn.setAttribute("aria-expanded", "true");
+  runSearch(searchInput.value);
+  searchInput.focus();
+}
+
+function closeSearch(returnFocus) {
+  if (searchPanel.hidden) return;
+  searchPanel.hidden = true;
+  searchToggleBtn.setAttribute("aria-expanded", "false");
+  if (returnFocus) searchToggleBtn.focus();
+}
+
+function pickSearchHit(i) {
+  const hit = searchHits[i];
+  if (!hit) return;
+  const el = hit.b.el;
+  // Make sure scroll-reveal items are visible so the target is not stuck at opacity 0.
+  for (let n = el; n && n !== document.body; n = n.parentElement) {
+    if (n.classList && (n.classList.contains("reveal") || n.classList.contains("reveal-item"))) n.classList.add("visible");
+  }
+  const title = hit.b.sec.querySelector(".section-title");
+  if (title) title.classList.add("visible");
+  closeSearch(false);
+  const navbar = document.getElementById("navbar");
+  const offset = (navbar ? navbar.getBoundingClientRect().height : 70) + 28;
+  const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - offset);
+  window.scrollTo({ top, behavior: prefersReducedMotion ? "auto" : "smooth" });
+  document.querySelectorAll(".search-hit").forEach((n) => n.classList.remove("search-hit"));
+  clearTimeout(searchFlashTimer);
+  void el.offsetWidth;
+  el.classList.add("search-hit");
+  searchFlashTimer = setTimeout(() => el.classList.remove("search-hit"), 2800);
+}
+
+function updateSearchLang() {
+  if (!searchToggleBtn) return;
+  const dict = TRANSLATIONS[currentLang];
+  searchToggleBtn.setAttribute("aria-label", dict["search.label"]);
+  searchToggleBtn.setAttribute("title", dict["search.label"]);
+  searchInput.setAttribute("aria-label", dict["search.label"]);
+  searchResultsEl.setAttribute("aria-label", dict["search.label"]);
+  if (!searchPanel.hidden) runSearch(searchInput.value);
+}
+
+if (searchToggleBtn && searchPanel && searchInput) {
+  updateSearchLang();
+  searchToggleBtn.addEventListener("click", () => {
+    if (searchPanel.hidden) openSearch();
+    else closeSearch(true);
+  });
+  searchInput.addEventListener("input", () => runSearch(searchInput.value));
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeSearch(true);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      pickSearchHit(searchActive);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setSearchActive(searchActive + 1);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setSearchActive(searchActive - 1);
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !searchPanel.hidden) closeSearch(true);
+  });
+  document.addEventListener("click", (e) => {
+    if (searchPanel.hidden) return;
+    if (searchPanel.contains(e.target) || searchToggleBtn.contains(e.target)) return;
+    closeSearch(false);
+  });
+  hamburgerBtn.addEventListener("click", () => closeSearch(false));
+}
+
+
+// === Skill and tool popups ===
+var SKILL_INFO = {
+  stat: {
+    en: "Using summary numbers, distributions and tests to find out what the data really says, instead of guessing. This is what my Statistics and Data Science degree focused on.",
+    ar: "استخدام الأرقام الملخِّصة والتوزيعات والاختبارات لمعرفة ما تقوله البيانات فعلاً بدل التخمين. وهذا ما ركّزت عليه دراستي في الإحصاء وعلوم البيانات."
+  },
+  clean: {
+    en: "Fixing duplicates, blanks, wrong types and inconsistent entries before any analysis. I started with this on the 1,004 pizza delivery orders in my Excel project.",
+    ar: "إصلاح التكرار والخانات الفارغة وأنواع البيانات الخاطئة والإدخالات غير المتسقة قبل أي تحليل. بدأت بذلك مع 1,004 طلب توصيل بيتزا في مشروعي على Excel."
+  },
+  viz: {
+    en: "Turning numbers into charts that make one point clearly. In my Excel dashboard I used line, bar, clustered and pie charts.",
+    ar: "تحويل الأرقام إلى رسوم بيانية توصل فكرة واحدة بوضوح. في لوحتي على Excel استخدمت الرسوم الخطية والعمودية والعمودية المجمّعة والدائرية."
+  },
+  quant: {
+    en: "Answering business questions with numbers: totals, averages, growth and comparisons, such as how sales moved from month to month.",
+    ar: "الإجابة عن أسئلة العمل بالأرقام: المجاميع والمتوسطات والنمو والمقارنات، مثل تتبّع حركة المبيعات من شهر إلى آخر."
+  },
+  dash: {
+    en: "Putting the key charts and figures on one page so a reader sees performance at a glance. My Pizza Delivery Sales Dashboard is built this way in Excel.",
+    ar: "جمع أهم الرسوم والأرقام في صفحة واحدة ليرى القارئ الأداء بنظرة سريعة. لوحة مبيعات توصيل البيتزا الخاصة بي مبنية بهذه الطريقة في Excel."
+  },
+  excel: {
+    en: "Spreadsheet software for cleaning, summarising and charting data. PivotTables group and total data quickly, and Pivot Charts plot the result. It is the tool behind my main project.",
+    ar: "برنامج جداول لتنظيف البيانات وتلخيصها ورسمها. الجداول المحورية (PivotTables) تجمّع البيانات وتجمع أرقامها بسرعة، والمخططات المحورية تعرض النتيجة بيانياً. وهو الأداة وراء مشروعي الرئيسي."
+  },
+  powerbi: {
+    en: "Microsoft's tool for turning data into interactive reports and dashboards, where readers can filter and click through the numbers. I have working knowledge of it.",
+    ar: "أداة من مايكروسوفت لتحويل البيانات إلى تقارير ولوحات تفاعلية، يستطيع القارئ فيها التصفية والتنقل بين الأرقام. لدي معرفة عملية بها."
+  },
+  sql: {
+    en: "The language for asking a database questions: selecting, filtering, joining and summarising rows in tables. I have working knowledge of it.",
+    ar: "اللغة التي نسأل بها قواعد البيانات: اختيار الصفوف وتصفيتها وربطها وتلخيصها من الجداول. لدي معرفة عملية بها."
+  },
+  mysql: {
+    en: "A free, open-source relational database that stores data in tables and is queried with SQL. It is one of the databases I list in my tools.",
+    ar: "نظام قواعد بيانات علائقية مجاني ومفتوح المصدر، يخزّن البيانات في جداول ويُستعلم عنه بلغة SQL. وهو من قواعد البيانات المذكورة ضمن أدواتي."
+  },
+  sqlserver: {
+    en: "Microsoft's relational database system, queried with T-SQL, its version of SQL. It is one of the databases I list in my tools.",
+    ar: "نظام قواعد البيانات العلائقية من مايكروسوفت، يُستعلم عنه بلغة T-SQL وهي نسخته من SQL. وهو من قواعد البيانات المذكورة ضمن أدواتي."
+  },
+  python: {
+    en: "A programming language for data work. pandas cleans and reshapes tables, and Matplotlib draws charts from them. I have working knowledge of both.",
+    ar: "لغة برمجة لأعمال البيانات. مكتبة pandas تنظّف الجداول وتعيد تشكيلها، ومكتبة Matplotlib ترسم منها المخططات. لدي معرفة عملية بالاثنتين."
+  },
+  ar: {
+    en: "My first language, so I can explain data and results to Arabic-speaking clients without translation.",
+    ar: "لغتي الأولى، فأستطيع شرح البيانات والنتائج للعملاء الناطقين بالعربية دون ترجمة."
+  },
+  en: {
+    en: "Upper-intermediate level. My degree was taught in the English section, and I read and write analysis and reports in English.",
+    ar: "مستوى فوق المتوسط. درست في القسم الإنجليزي بكلية التجارة، وأقرأ التحليلات والتقارير وأكتبها بالإنجليزية."
+  },
+  comm: {
+    en: "Explaining numbers in plain words, in Arabic or English, so someone who is not a data person can act on them. It is the idea behind my About section: clear analysis people can use.",
+    ar: "شرح الأرقام بكلمات بسيطة، بالعربية أو الإنجليزية، ليتمكن من ليس متخصصاً في البيانات من التصرف بناءً عليها. وهذه فكرة قسم «نبذة عني»: تحليل واضح يستفيد منه الناس."
+  },
+  problem: {
+    en: "Starting from the question behind the data, such as why deliveries run late, then breaking it into steps I can check.",
+    ar: "أبدأ من السؤال الذي تقف خلفه البيانات، مثل سبب تأخر التوصيل، ثم أقسّمه إلى خطوات يمكن التحقق منها."
+  },
+  detail: {
+    en: "Checking the data before trusting it: duplicates, blanks and totals that do not add up. A small error in a dataset can change the whole result.",
+    ar: "أفحص البيانات قبل الوثوق بها: التكرار والخانات الفارغة والمجاميع التي لا تتطابق. فخطأ صغير في البيانات قد يغيّر النتيجة كلها."
+  },
+  stake: {
+    en: "Asking what decision the client or manager needs to make before I build anything, then keeping the report focused on it.",
+    ar: "أسأل أولاً عن القرار الذي يحتاج العميل أو المدير إلى اتخاذه قبل أن أبني أي شيء، ثم أُبقي التقرير مركّزاً عليه."
+  },
+  present: {
+    en: "Ending an analysis with a clear message: what happened, why it matters, and what to do next.",
+    ar: "أنهي كل تحليل برسالة واضحة: ماذا حدث، ولماذا يهم، وماذا نفعل بعد ذلك."
+  }
+};
+
+var skillPopEl = document.getElementById("skill-pop");
+var skillPopTitleEl = document.getElementById("skill-pop-title");
+var skillPopBodyEl = document.getElementById("skill-pop-body");
+var skillPopOwner = null;
+
+function closeSkillPop(returnFocus) {
+  if (!skillPopEl || skillPopEl.hidden) return;
+  skillPopEl.hidden = true;
+  if (skillPopOwner) {
+    skillPopOwner.setAttribute("aria-expanded", "false");
+    skillPopOwner.removeAttribute("aria-describedby");
+    if (returnFocus) skillPopOwner.focus();
+  }
+  skillPopOwner = null;
+}
+
+function openSkillPop(pill) {
+  const info = SKILL_INFO[pill.getAttribute("data-skill")];
+  if (!info || !skillPopEl) return;
+  if (skillPopOwner && skillPopOwner !== pill) skillPopOwner.setAttribute("aria-expanded", "false");
+  skillPopOwner = pill;
+  skillPopTitleEl.textContent = pill.textContent.replace(/\s+/g, " ").trim();
+  skillPopBodyEl.textContent = info[currentLang] || info.en;
+  skillPopEl.hidden = false;
+  skillPopEl.setAttribute("aria-labelledby", "skill-pop-title");
+  pill.setAttribute("aria-expanded", "true");
+  pill.setAttribute("aria-describedby", "skill-pop-body");
+  positionSkillPop();
+}
+
+function positionSkillPop() {
+  if (!skillPopOwner || skillPopEl.hidden) return;
+  const panel = skillPopEl.parentElement.getBoundingClientRect();
+  const pill = skillPopOwner.getBoundingClientRect();
+  const width = Math.min(320, panel.width - 16);
+  skillPopEl.style.width = width + "px";
+  let left = pill.left - panel.left;
+  left = Math.max(8, Math.min(left, panel.width - width - 8));
+  skillPopEl.style.left = left + "px";
+  skillPopEl.style.top = pill.bottom - panel.top + 10 + "px";
+  const arrow = Math.max(14, Math.min(pill.left - panel.left + pill.width / 2 - left, width - 14));
+  skillPopEl.style.setProperty("--arrow-x", arrow + "px");
+}
+
+if (skillPopEl) {
+  document.querySelectorAll(".skill-pill[data-skill]").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      if (skillPopOwner === pill && !skillPopEl.hidden) closeSkillPop(false);
+      else openSkillPop(pill);
+    });
+    pill.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        pill.click();
+      }
+    });
+  });
+  document.addEventListener("click", (e) => {
+    if (skillPopEl.hidden) return;
+    if (skillPopEl.contains(e.target) || (skillPopOwner && skillPopOwner.contains(e.target))) return;
+    closeSkillPop(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !skillPopEl.hidden) closeSkillPop(true);
+  });
+  document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => closeSkillPop(false)));
+  window.addEventListener("resize", positionSkillPop);
+}
+
+// === Testimonials (rendered from testimonials.js) ===
+function renderTestimonials() {
+  const section = document.getElementById("testimonials");
+  const container = document.getElementById("testimonials-container");
+  const navLink = document.getElementById("nav-testimonials");
+  const contactTitle = document.querySelector("#contact .section-title");
+  if (!section || !container) return;
+  const list = typeof TESTIMONIALS_DATA !== "undefined" && Array.isArray(TESTIMONIALS_DATA) ? TESTIMONIALS_DATA : [];
+  const has = list.length > 0;
+  section.hidden = !has;
+  if (navLink) navLink.hidden = !has;
+  if (contactTitle) contactTitle.setAttribute("data-num", has ? "09" : "08");
+  container.textContent = "";
+  const pick = (v) => (v && typeof v === "object" ? v[currentLang] || v.en || v.ar || "" : v || "");
+  list.forEach((t) => {
+    const quote = pick(t.quote);
+    const name = pick(t.name);
+    if (!quote || !name) return;
+    const card = document.createElement("figure");
+    card.className = "card testimonial-card reveal-item visible";
+    const bq = document.createElement("blockquote");
+    bq.className = "testimonial-quote";
+    bq.setAttribute("dir", "auto");
+    bq.textContent = quote;
+    const cap = document.createElement("figcaption");
+    cap.className = "testimonial-who";
+    if (t.photo && /^[\w./-]+$/.test(t.photo)) {
+      const img = document.createElement("img");
+      img.className = "testimonial-photo";
+      img.src = t.photo;
+      img.alt = name;
+      img.width = 48;
+      img.height = 48;
+      img.loading = "lazy";
+      cap.appendChild(img);
+    }
+    const text = document.createElement("span");
+    text.className = "testimonial-text";
+    const nameEl = document.createElement(t.link && /^https?:\/\//.test(t.link) ? "a" : "strong");
+    nameEl.className = "testimonial-name";
+    nameEl.textContent = name;
+    if (nameEl.tagName === "A") {
+      nameEl.href = t.link;
+      nameEl.target = "_blank";
+      nameEl.rel = "noopener noreferrer";
+    }
+    text.appendChild(nameEl);
+    const role = pick(t.role);
+    if (role) {
+      const roleEl = document.createElement("span");
+      roleEl.className = "testimonial-role";
+      roleEl.textContent = role;
+      text.appendChild(roleEl);
+    }
+    cap.appendChild(text);
+    card.appendChild(bq);
+    card.appendChild(cap);
+    container.appendChild(card);
+  });
+}
+renderTestimonials();

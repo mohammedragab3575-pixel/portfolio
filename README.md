@@ -21,6 +21,35 @@ Then open `http://localhost:8080` in your browser.
 - **GitHub Pages:** Push the folder to a GitHub repository, go to **Settings → Pages**, and select the `main` branch (`/root`).
 - **Netlify:** Drag and drop the project folder into Netlify Drop, or connect the GitHub repository with no build command required.
 
+## Add a Testimonial
+
+The Testimonials section reads `testimonials.js`. While the list in that file is empty, the section and its menu link are hidden. After the first entry is added, both appear and the Contact heading changes from 08 to 09.
+
+1. Open `testimonials.js`.
+2. Find `const TESTIMONIALS_DATA = [` and the closing `];`.
+3. Inside the brackets, add one entry. Copy the commented example at the top of the file and remove the `//` marks:
+   ```js
+   {
+     quote: { en: "What they said, in English.", ar: "ما قالوه بالعربية." },
+     name: "Full Name",
+     role: { en: "Role, Company", ar: "المسمى الوظيفي، الشركة" },
+     link: "https://www.linkedin.com/in/their-profile",
+     photo: "assets/testimonials/their-name.jpg"
+   }
+   ```
+4. Put a comma between entries. `link` and `photo` are optional. `quote` and `name` are required. If an `ar` value is missing, the English text shows in Arabic mode.
+5. If you use a photo, add the image file to `assets/testimonials/` (a square image works best).
+6. Only add a quote the person agreed to share.
+7. Commit and push to `main` for GitHub Pages, and redeploy the same files to Netlify.
+
+## Edit the Skill and Tool Popups
+
+Each chip in the Skills section opens a short popup. The text lives in the `SKILL_INFO` object in `script.js`, keyed by the chip's `data-skill` value in `index.html`. Each entry has an `en` and an `ar` string.
+
+## On-page Search
+
+The search icon in the navbar searches the visible text of the page (all sections, in the current language). It runs in the browser only. It does not search the CV PDF, the project images or the workbook files.
+
 ## Assets to Add
 
 Place these two files in `assets/` before publishing:
