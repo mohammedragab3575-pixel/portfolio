@@ -62,6 +62,8 @@ Place these two files in `assets/` before publishing:
 
 ## Pricing plan (inside Services)
 
+**Status: hidden.** The block is in `index.html` but not shown. To turn it on, delete the word `hidden` from `<div class="pricing" id="pricing" hidden>`, fill in the placeholders below, and bump `?v=`. There is no nav link to it, since it lives inside the Services section.
+
 The pricing block sits at the bottom of the Services section in `index.html` (`<div class="pricing" id="pricing">`). Two tracks (For individuals, For companies), each with three scope tiers (Starter, Standard, Advanced) for data analysis and dashboards, plus an "Also available" row for Logo Design and Website Design. Every price and delivery time is a dashed placeholder on purpose, and the text says "Starting from". To fill them in, find each `price-placeholder` span and replace it with your real number:
 
 - Price: `data-i18n="price.addPrice"` (6 tier cards plus 2 in "Also available").
