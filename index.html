@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammed Ragab | Data Analyst</title>
+  <meta name="description" content="Mohammed Ragab — Entry-level Data Analyst in Cairo, Egypt. Turning raw data into clear decisions using Excel, SQL, Python (pandas, Matplotlib) and Power BI." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Mohammed Ragab | Data Analyst" />
+  <meta property="og:description" content="I help small businesses understand why things go wrong in their data, through clear analysis in Excel, SQL, Python and Power BI that turns raw numbers into decisions." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/og-image.svg" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+
+  <!-- Fonts: Inter (EN) & Cairo (AR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- Ambient Background Blobs -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Sticky Floating Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-logo" aria-label="Mohammed Ragab Home">
+        <img src="assets/logo.svg" alt="MR Logo" width="38" height="38" />
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-close" id="nav-close" aria-label="Close menu">
+          <span aria-hidden="true">&#215;</span>
+        </button>
+        <span class="nav-pill" id="nav-pill" aria-hidden="true"></span>
+        <a href="#home" class="nav-link active" data-i18n="nav.home">Home</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">About</a>
+        <a href="#education" class="nav-link" data-i18n="nav.education">Education</a>
+        <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
+        <a href="#experience" class="nav-link" data-i18n="nav.experience">Experience</a>
+        <a href="#services" class="nav-link" data-i18n="nav.services">Services</a>
+        <a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="lang-toggle" aria-label="Toggle Language" title="Switch Language (EN / AR)">
+          <span class="lang-label">AR</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Dark/Light Mode" title="Toggle Dark/Light Mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-primary nav-cta" data-i18n="nav.connect">Contact Me</a>
+        <button type="button" class="hamburger" id="hamburger" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+    <div class="scroll-progress-wrap" id="scroll-progress-wrap" aria-hidden="true">
+      <svg class="scroll-wave-svg" viewBox="0 0 1200 16" preserveAspectRatio="none">
+        <path id="wave-path" class="wave-path" d="M0,13 L150,9 L300,12 L450,5 L600,10 L750,4 L900,8 L1050,3 L1200,6" fill="none" stroke="#1282A2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <circle class="chart-dot" data-at="0.125" cx="150" cy="9" r="3" />
+        <circle class="chart-dot" data-at="0.25" cx="300" cy="12" r="3" />
+        <circle class="chart-dot" data-at="0.375" cx="450" cy="5" r="3" />
+        <circle class="chart-dot" data-at="0.5" cx="600" cy="10" r="3" />
+        <circle class="chart-dot" data-at="0.625" cx="750" cy="4" r="3" />
+        <circle class="chart-dot" data-at="0.75" cx="900" cy="8" r="3" />
+        <circle class="chart-dot" data-at="0.875" cx="1050" cy="3" r="3" />
+        <circle class="chart-dot" data-at="1" cx="1200" cy="6" r="3" />
+      </svg>
+      <span class="wave-marker" id="wave-marker">0%</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Home Section -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-greeting" data-i18n="hero.greeting">Hello, I'm</p>
+          <h1 class="hero-name" data-i18n="hero.name">Mohammed Ragab</h1>
+          <p class="hero-role">
+            <span data-i18n="hero.role">Data Analyst</span>
+            <span class="role-sep">|</span>
+            <span class="role-sub" data-i18n="hero.roleSub">Statistics &amp; Data Science Graduate</span>
+          </p>
+          <!-- TODO Mohammed: Confirm this draft USP -->
+          <p class="hero-usp" data-i18n="hero.usp">
+            I help small businesses understand why things go wrong in their data, through clear analysis in Excel, SQL, Python and Power BI that turns raw numbers into decisions.
+          </p>
+          <p class="hero-support" data-i18n="hero.support">
+            I turn raw data into clear answers using Excel, SQL, Python (pandas, Matplotlib) and Power BI.
+          </p>
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary" data-i18n="hero.viewWork">View My Work</a>
+            <a href="assets/Mohammed_Ragab_CV_Data_Analyst.pdf" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="hero.resume">Resume</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="query-stage">
+            <div class="query-window card" aria-label="SQL Query Preview">
+              <div class="query-header">
+                <span class="q-dot"></span>
+                <span class="q-dot"></span>
+                <span class="q-dot"></span>
+                <span class="q-title">curiosity.sql</span>
+              </div>
+              <pre class="query-code"><code id="typed-sql"></code><span class="cursor" aria-hidden="true">|</span></pre>
+              <div class="query-status" id="query-status" hidden></div>
+              <div class="query-result" id="query-result" hidden>
+                <div class="q-kv-row" data-row="0" hidden>
+                  <span class="q-key">passion</span>
+                  <span class="q-val">"turning raw data into answers"</span>
+                </div>
+                <div class="q-kv-row" data-row="1" hidden>
+                  <span class="q-key">curiosity</span>
+                  <span class="q-val">"high, never stops asking why"</span>
+                </div>
+                <div class="q-kv-row" data-row="2" hidden>
+                  <span class="q-key">drive</span>
+                  <span class="q-val">"learning something new every day"</span>
+                </div>
+              </div>
+              <div class="query-footer">
+                <a href="https://github.com/mohammedragab3575-pixel" target="_blank" rel="noopener" class="query-github-link">github.com/mohammedragab3575-pixel</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. About Section -->
+    <section id="about" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal" data-num="01"><span data-i18n="about.title">About Me</span></h2>
+        <div class="about-grid">
+          <div class="about-text">
+            <p class="about-hook" data-i18n="about.p1">
+              Raw numbers rarely explain themselves — I help small businesses understand why things go wrong in their data, through clear analysis in Excel, SQL, Python and Power BI that turns raw numbers into decisions. As a Statistics and Data Science graduate, I focus on data cleaning, statistical analysis, and building dashboards that answer real operational questions.
+            </p>
+            <p data-i18n="about.p2">
+              Whether it is identifying why deliveries run late or organizing messy spreadsheets into structured reports, I bring analytical rigor and clear communication so you can act with confidence. I am currently seeking an entry-level Data Analyst role (full-time or internship) to turn data into decision-ready insights.
+            </p>
+            <div class="tech-tags" aria-label="Core Tech Stack">
+              <span class="tag">Excel</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Python (pandas, Matplotlib)</span>
+              <span class="tag">Power BI</span>
+              <span class="tag">Statistical Analysis</span>
+              <span class="tag">Data Cleaning</span>
+            </div>
+          </div>
+
+          <aside class="about-card card">
+            <h3 class="card-title" data-i18n="about.cardTitle">Quick Profile</h3>
+            <ul class="info-list">
+              <li>
+                <span class="info-label" data-i18n="about.nameLabel">Name:</span>
+                <span data-i18n="about.nameVal">Mohammed Ragab</span>
+              </li>
+              <li>
+                <span class="info-label" data-i18n="about.roleLabel">Role:</span>
+                <span data-i18n="about.roleVal">Data Analyst</span>
+              </li>
+              <li>
+                <span class="info-label" data-i18n="about.locLabel">Location:</span>
+                <span data-i18n="about.locVal">Cairo, Egypt</span>
+              </li>
+              <li>
+                <span class="info-label" data-i18n="about.statusLabel">Availability:</span>
+                <span data-i18n="about.statusVal">Open to Full-Time &amp; Internships</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Education Section -->
+    <section id="education" class="section">
+      <div class="container">
+        <h2 class="section-title reveal" data-num="02"><span data-i18n="edu.title">Education &amp; Certificates</span></h2>
+        <div class="two-col-grid">
+          <!-- Education Column -->
+          <div class="card edu-card">
+            <div class="card-header">
+              <span class="badge badge-cream" data-i18n="edu.degreeBadge">Bachelor's Degree</span>
+              <span class="edu-date">2022 – 2025</span>
+            </div>
+            <h3 class="card-title" data-i18n="edu.degree">Bachelor of Commerce (English Section)</h3>
+            <p class="edu-major" data-i18n="edu.major">Major: Statistics and Data Science</p>
+            <p class="edu-school" data-i18n="edu.school">Zagazig University, Egypt</p>
+            <ul class="edu-highlights">
+              <li data-i18n="edu.gpa">Grade: Excellent with Honors (GPA 3.88 / 4.00)</li>
+              <li data-i18n="edu.early">Graduated one year ahead of schedule</li>
+            </ul>
+          </div>
+
+          <!-- Certificates Column -->
+          <div class="card cert-card">
+            <div class="card-header">
+              <span class="badge badge-teal" data-i18n="edu.certBadge">Certificates</span>
+            </div>
+            <h3 class="card-title" data-i18n="edu.certTitle">Verified Credentials</h3>
+            <p class="muted-text" data-i18n="edu.certNote">
+              Verified certificate cards with direct credential links will be added here once issued.
+            </p>
+            <!-- TODO Mohammed: Add verified certificate cards here ONLY when you have a working "View" link to the original certificate. -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Skills Section -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal" data-num="03"><span data-i18n="skills.title">Skills</span></h2>
+
+        <div class="skills-tabs" role="tablist" aria-label="Skill Categories">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="data-analysis" data-i18n="skills.tabAnalysis">Data Analysis</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tools" data-i18n="skills.tabTools">Tools</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="languages" data-i18n="skills.tabLang">Languages</button>
+        </div>
+
+        <div class="skills-panel card" id="skills-panel">
+          <div class="tab-content active" id="tab-data-analysis" role="tabpanel">
+            <p class="skills-desc" data-i18n="skills.descAnalysis">Core analytical methods I use to clean datasets, uncover patterns, and present clear findings.</p>
+            <div class="pill-group">
+              <span class="skill-pill"><i data-lucide="bar-chart-3" class="pill-icon"></i> <span data-i18n="skills.stat">Statistical Analysis</span></span>
+              <span class="skill-pill"><i data-lucide="sparkles" class="pill-icon"></i> <span data-i18n="skills.clean">Data Cleaning</span></span>
+              <span class="skill-pill"><i data-lucide="pie-chart" class="pill-icon"></i> <span data-i18n="skills.viz">Data Visualization</span></span>
+              <span class="skill-pill"><i data-lucide="calculator" class="pill-icon"></i> <span data-i18n="skills.quant">Quantitative Analysis</span></span>
+              <span class="skill-pill"><i data-lucide="layout-dashboard" class="pill-icon"></i> <span data-i18n="skills.dash">Dashboard Reporting</span></span>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-tools" role="tabpanel">
+            <p class="skills-desc" data-i18n="skills.descTools">Software and programming tools I use to query, transform, and visualize data.</p>
+            <div class="pill-group">
+              <span class="skill-pill"><i data-lucide="table" class="pill-icon"></i> Excel (PivotTables, Pivot Charts, Dashboards)</span>
+              <span class="skill-pill"><i data-lucide="bar-chart-2" class="pill-icon"></i> Power BI</span>
+              <span class="skill-pill"><i data-lucide="database" class="pill-icon"></i> SQL</span>
+              <span class="skill-pill"><i data-lucide="database" class="pill-icon"></i> MySQL</span>
+              <span class="skill-pill"><i data-lucide="server" class="pill-icon"></i> SQL Server</span>
+              <span class="skill-pill"><i data-lucide="code-2" class="pill-icon"></i> Python (pandas, Matplotlib)</span>
+            </div>
+          </div>
+
+          <div class="tab-content" id="tab-languages" role="tabpanel">
+            <p class="skills-desc" data-i18n="skills.descLang">Languages I use for business communication, reporting, and client collaboration.</p>
+            <div class="pill-group">
+              <span class="skill-pill"><i data-lucide="languages" class="pill-icon"></i> <span data-i18n="skills.ar">Arabic (Native)</span></span>
+              <span class="skill-pill"><i data-lucide="globe" class="pill-icon"></i> <span data-i18n="skills.en">English (B2)</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Currently Exploring Section -->
+    <section id="exploring" class="section reveal">
+      <div class="container">
+        <h2 class="section-title reveal" data-num="04"><span data-i18n="skills.exploringBadge">Currently Exploring</span></h2>
+        <div class="pill-group">
+          <span class="skill-pill skill-pill-cream"><i data-lucide="bot" class="pill-icon"></i> Agentic AI</span>
+          <span class="skill-pill skill-pill-cream"><i data-lucide="workflow" class="pill-icon"></i> Automation</span>
+          <span class="skill-pill skill-pill-cream"><i data-lucide="bar-chart-2" class="pill-icon"></i> Tableau</span>
+          <span class="skill-pill skill-pill-cream"><i data-lucide="code-2" class="pill-icon"></i> Python (NumPy, Seaborn)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Experience Section -->
+    <section id="experience" class="section">
+      <div class="container">
+        <h2 class="section-title reveal" data-num="05"><span data-i18n="exp.title">Experience &amp; Training</span></h2>
+        <div class="timeline">
+          <!-- Entry 1: NTI -->
+          <article class="card exp-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-i18n="exp.ntiRole">Data Analysis: Skills for the Freelance Professional Track</h3>
+                <p class="exp-org" data-i18n="exp.ntiOrg">National Telecommunication Institute (NTI)</p>
+              </div>
+              <div class="exp-meta">
+                <span class="badge badge-teal" data-i18n="exp.typeTraining">Training</span>
+                <span class="exp-date" data-i18n="exp.ntiDate">In Progress</span>
+              </div>
+            </div>
+            <div class="car-grid">
+              <div class="car-item">
+                <h4 data-i18n="exp.challengeLabel">Challenge</h4>
+                <p data-i18n="exp.ntiChallenge">Bridging academic statistics knowledge with real-world freelance client delivery and portfolio standards.</p>
+              </div>
+              <div class="car-item">
+                <h4 data-i18n="exp.actionLabel">Action</h4>
+                <ul>
+                  <li data-i18n="exp.ntiA1">Built end-to-end data analysis workflows and structured client-ready reporting.</li>
+                  <li data-i18n="exp.ntiA2">Implemented freelance portfolio and project presentation best practices.</li>
+                </ul>
+              </div>
+              <div class="car-item">
+                <h4 data-i18n="exp.resultLabel">Result</h4>
+                <!-- TODO Mohammed: Add specific outcome once track completes -->
+                <p data-i18n="exp.ntiResult">Developing client-focused analytical deliverables and a structured freelance portfolio.</p>
+              </div>
+            </div>
+            <div class="tech-tags">
+              <span class="tag">Excel</span>
+              <span class="tag">SQL</span>
+              <span class="tag">Python</span>
+              <span class="tag">Power BI</span>
+            </div>
+          </article>
+
+          <!-- Entry 2: ALX Africa -->
+          <article class="card exp-card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title" data-i18n="exp.alxRole">AI Career Essentials (AICE)</h3>
+                <p class="exp-org" data-i18n="exp.alxOrg">ALX Africa</p>
+              </div>
+              <div class="exp-meta">
+                <span class="badge badge-teal" data-i18n="exp.typeTraining">Training</span>
+                <span class="exp-date">Aug 2024 – Sep 2024</span>
+              </div>
+            </div>
+            <div class="car-grid">
+              <div class="car-item">
+                <h4 data-i18n="exp.challengeLabel">Challenge</h4>
+                <p data-i18n="exp.alxChallenge">Adapting analytical and professional workflows to leverage modern AI and emerging digital tools.</p>
+              </div>
+              <div class="car-item">
+                <h4 data-i18n="exp.actionLabel">Action</h4>
+                <ul>
+                  <li data-i18n="exp.alxA1">Completed intensive training in AI foundations and emerging technologies.</li>
+                  <li data-i18n="exp.alxA2">Applied AI-assisted problem-solving and digital productivity workflows.</li>
+                </ul>
+              </div>
+              <div class="car-item">
+                <h4 data-i18n="exp.resultLabel">Result</h4>
+                <p data-i18n="exp.alxResult">Strengthened career-focused problem-solving and digital skills for modern data roles.</p>
+              </div>
+            </div>
+            <div class="tech-tags">
+              <span class="tag">AI Foundations</span>
+              <span class="tag">Digital Productivity</span>
+              <span class="tag">Problem Solving</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Services Section -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal" data-num="06"><span data-i18n="serv.title">Services</span></h2>
+        <div class="two-col-grid">
+          <!-- Service 1: Website Design -->
+          <!-- TODO Mohammed: Confirm wording for Website Design service -->
+          <article class="card service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="serv.webTitle">Website Design</h3>
+            <div class="service-details">
+              <p><strong data-i18n="serv.incLabel">What's included:</strong> <span data-i18n="serv.webInc">Clean, responsive static website layout tailored for desktop and mobile.</span></p>
+              <p><strong data-i18n="serv.probLabel">Problem solved:</strong> <span data-i18n="serv.webProb">Helps small businesses and individuals replace outdated or confusing pages with a clear online presence.</span></p>
+              <p><strong data-i18n="serv.resLabel">Result for you:</strong> <span data-i18n="serv.webRes">Visitors quickly understand who you are, what you offer, and how to contact you.</span></p>
+            </div>
+            <div class="tech-tags">
+              <span class="tag">Responsive Design</span>
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">UI Layout</span>
+            </div>
+          </article>
+
+          <!-- Service 2: Logo Design -->
+          <!-- TODO Mohammed: Confirm wording for Logo Design service -->
+          <article class="card service-card">
+            <div class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                <path d="M2 2l7.586 7.586"></path>
+                <circle cx="11" cy="11" r="2"></circle>
+              </svg>
+            </div>
+            <h3 class="card-title" data-i18n="serv.logoTitle">Logo Design</h3>
+            <div class="service-details">
+              <p><strong data-i18n="serv.incLabel">What's included:</strong> <span data-i18n="serv.logoInc">Minimalist monogram or brand mark delivered in clean vector formats.</span></p>
+              <p><strong data-i18n="serv.probLabel">Problem solved:</strong> <span data-i18n="serv.logoProb">Gives new projects or small businesses a consistent visual identity instead of generic placeholders.</span></p>
+              <p><strong data-i18n="serv.resLabel">Result for you:</strong> <span data-i18n="serv.logoRes">A recognizable, professional mark ready for websites, social profiles, and documents.</span></p>
+            </div>
+            <div class="tech-tags">
+              <span class="tag">Brand Identity</span>
+              <span class="tag">Monogram</span>
+              <span class="tag">SVG / Vector</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Projects Section -->
+    <section id="projects" class="section">
+      <div class="container">
+        <h2 class="section-title reveal" data-num="07"><span data-i18n="proj.title">Projects</span></h2>
+        <div id="projects-container" class="projects-list">
+          <!-- Rendered dynamically from projects.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. Contact Section -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <h2 class="section-title reveal" data-num="08"><span data-i18n="contact.title">Contact Me</span></h2>
+        <p class="section-subtitle" data-i18n="contact.subtitle">Have a dataset that needs clarity or an entry-level Data Analyst role? Reach out directly.</p>
+
+        <div class="two-col-grid contact-grid">
+          <div class="contact-methods card">
+            <h3 class="card-title" data-i18n="contact.directTitle">Direct Contact</h3>
+            <div class="contact-list">
+              <div class="contact-item">
+                <a href="mailto:mahamed.ragab.ahmed@gmail.com" class="contact-link">
+                  <i data-lucide="mail" class="contact-lucide" aria-hidden="true"></i>
+                  <span>mahamed.ragab.ahmed@gmail.com</span>
+                </a>
+                <button type="button" class="btn-copy" id="copy-email" data-email="mahamed.ragab.ahmed@gmail.com" data-i18n="contact.copy">Copy</button>
+              </div>
+
+              <a href="https://wa.me/201145211875" target="_blank" rel="noopener" class="contact-link">
+                <i data-lucide="message-circle" class="contact-lucide" aria-hidden="true"></i>
+                <span data-i18n="contact.whatsapp">WhatsApp (+201145211875)</span>
+              </a>
+
+              <a href="tel:+201145211875" class="contact-link">
+                <i data-lucide="phone" class="contact-lucide" aria-hidden="true"></i>
+                <span>+201145211875</span>
+              </a>
+
+              <div class="social-icon-row">
+                <a href="https://www.linkedin.com/in/mohammedragabahmed" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="LinkedIn" title="LinkedIn">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                  </svg>
+                </a>
+                <a href="https://github.com/mohammedragab3575-pixel" target="_blank" rel="noopener noreferrer" class="social-icon-btn" aria-label="GitHub" title="GitHub">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                    <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/>
+                  </svg>
+                </a>
+              </div>
+              <!-- GitHub & Upwork profiles: TODO Mohammed (hidden until real URLs are provided) -->
+            </div>
+          </div>
+
+          <form class="contact-form card" id="contact-form">
+            <h3 class="card-title" data-i18n="contact.formTitle">Send a Message</h3>
+            <div class="form-group">
+              <label for="name" data-i18n="contact.nameLabel">Name</label>
+              <input type="text" id="name" name="name" required placeholder="Your name" data-i18n-placeholder="contact.namePh" />
+            </div>
+            <div class="form-group">
+              <label for="email" data-i18n="contact.emailLabel">Email</label>
+              <input type="email" id="email" name="email" required placeholder="you@example.com" data-i18n-placeholder="contact.emailPh" />
+            </div>
+            <div class="form-group">
+              <label for="message" data-i18n="contact.msgLabel">Message</label>
+              <textarea id="message" name="message" rows="4" required placeholder="How can I help you?" data-i18n-placeholder="contact.msgPh"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" data-i18n="contact.send">Send Message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" alt="MR Logo" width="40" height="40" />
+        <p class="footer-bio" data-i18n="footer.bio">
+          Mohammed Ragab — Data Analyst turning raw numbers into clear decisions.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#home" data-i18n="nav.home">Home</a>
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="assets/Mohammed_Ragab_CV_Data_Analyst.pdf" target="_blank" rel="noopener" data-i18n="hero.resume">Resume</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copy">&copy; 2026 Mohammed Ragab. All rights reserved.</p>
+        <a href="#home" class="back-to-top" data-i18n="footer.top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Project Screenshot -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project Image Preview" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close Preview">&times;</button>
+    <img src="" alt="" id="lightbox-img" />
+  </div>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

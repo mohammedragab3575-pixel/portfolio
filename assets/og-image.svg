@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#001F54"/>
+  <rect x="80" y="215" width="160" height="160" rx="32" fill="#1282A2"/>
+  <text x="160" y="305" dominant-baseline="middle" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="72" fill="#F6F7EB">MR</text>
+  <rect x="115" y="338" width="20" height="10" rx="2" fill="#F0F3BD"/>
+  <rect x="145" y="330" width="20" height="18" rx="2" fill="#F0F3BD"/>
+  <rect x="175" y="322" width="30" height="26" rx="2" fill="#F0F3BD"/>
+  <text x="290" y="275" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="60" fill="#F6F7EB">Mohammed Ragab</text>
+  <text x="290" y="340" font-family="Inter, system-ui, sans-serif" font-weight="500" font-size="34" fill="#F0F3BD">Data Analyst | Statistics &amp; Data Science Graduate</text>
+  <text x="290" y="400" font-family="Inter, system-ui, sans-serif" font-weight="400" font-size="24" fill="#F6F7EB" opacity="0.85">Excel • SQL • Python (pandas, Matplotlib) • Power BI</text>
+</svg>

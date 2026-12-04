@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="MR Monogram Logo">
+  <rect width="64" height="64" rx="14" fill="#1282A2"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="28" fill="#F6F7EB" letter-spacing="-1">MR</text>
+  <rect x="14" y="48" width="8" height="4" rx="1" fill="#F0F3BD"/>
+  <rect x="26" y="45" width="8" height="7" rx="1" fill="#F0F3BD"/>
+  <rect x="38" y="42" width="12" height="10" rx="1" fill="#F0F3BD"/>
+</svg>
