@@ -2101,3 +2101,9 @@ html[dir="rtl"] .ct-go { transform: scaleX(-1); }
     box-shadow: var(--shadow);
   }
 }
+
+/* English mobile: headings slide in 28px from the right before they reveal, which widened the page.
+   Clip it inside main. Scoped to LTR phones so desktop and Arabic are unchanged. */
+@media (max-width: 900px) {
+  html:not([dir="rtl"]) main { overflow-x: clip; }
+}

@@ -686,8 +686,8 @@ function handleScrollMotion() {
       dot.classList.toggle("active", progress >= at);
     });
     if (waveMarkerEl) {
-      waveMarkerEl.style.insetInlineStart = document.documentElement.dir === "rtl"
-        ? `clamp(18px, ${progress * 100}%, calc(100% - 18px))`
+      waveMarkerEl.style.insetInlineStart = (document.documentElement.dir === "rtl" || window.matchMedia("(max-width: 900px)").matches)
+        ? (document.documentElement.dir === "rtl" ? `clamp(18px, ${progress * 100}%, calc(100% - 18px))` : `clamp(24px, ${progress * 100}%, calc(100% - 24px))`)
         : `${progress * 100}%`;
       waveMarkerEl.textContent = `${Math.round(progress * 100)}%`;
     }
