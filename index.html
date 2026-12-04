@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261204c" />
+  <link rel="stylesheet" href="styles.css?v=20261204d" />
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -513,43 +513,46 @@
         <!-- Pricing plan (inside Services). Prices and delivery times are placeholders on purpose. -->
         <div class="pricing" id="pricing">
           <h3 class="pricing-title" data-i18n="price.title">Pricing</h3>
-          <p class="pricing-intro" data-i18n="price.intro">Two tracks, one for individuals and one for companies, based on the services above.</p>
+          <p class="pricing-intro" data-i18n="price.intro">Data analysis and dashboards, for individuals and for companies. Prices below are starting points.</p>
           <div class="pricing-track" id="pricing-ind">
             <h4 class="pricing-track-title"><span data-i18n="price.ind.title">For individuals</span> <small data-i18n="price.ind.sub">Personal and single projects</small></h4>
             <div class="pricing-grid">
             <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.ind.logo.title">Logo Design</h5>
+              <h5 class="card-title" data-i18n="price.ind.starter.title">Starter</h5>
               <!-- TODO Mohammed: replace the price placeholder with your real price -->
-              <p class="pricing-price"><span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
+              <p class="pricing-price"><small data-i18n="price.from">Starting from</small> <span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
               <ul class="pricing-list">
-              <li data-i18n="price.ind.logo.i1">Minimalist monogram or brand mark</li>
-              <li data-i18n="price.ind.logo.i2">Delivered in clean vector formats (SVG)</li>
-              <li data-i18n="price.ind.logo.i3">Ready for websites, social profiles and documents</li>
+                <li data-i18n="price.ind.starter.i1">One dataset (Excel or CSV)</li>
+                <li data-i18n="price.ind.starter.i2">Data cleaning</li>
+                <li data-i18n="price.ind.starter.i3">A few clear charts and a short summary</li>
               </ul>
+              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.ind.starter.best">A student project, a personal tracker or a quick question about your data</span></p>
               <!-- TODO Mohammed: replace the delivery placeholder with your real delivery time -->
               <p class="pricing-delivery"><strong data-i18n="price.delLabel">Delivery:</strong> <span class="price-placeholder" data-i18n="price.addDelivery">[ Add delivery time ]</span></p>
             </article>
             <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.ind.web.title">Website Design</h5>
+              <h5 class="card-title" data-i18n="price.ind.standard.title">Standard</h5>
               <!-- TODO Mohammed: replace the price placeholder with your real price -->
-              <p class="pricing-price"><span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
+              <p class="pricing-price"><small data-i18n="price.from">Starting from</small> <span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
               <ul class="pricing-list">
-              <li data-i18n="price.ind.web.i1">Clean, responsive static website layout</li>
-              <li data-i18n="price.ind.web.i2">Tailored for desktop and mobile</li>
-              <li data-i18n="price.ind.web.i3">Clear page that shows who you are, what you offer and how to contact you</li>
+                <li data-i18n="price.ind.standard.i1">Cleaning and analysis in Excel, SQL or Python</li>
+                <li data-i18n="price.ind.standard.i2">Interactive dashboard with filters</li>
+                <li data-i18n="price.ind.standard.i3">Short written summary of the findings</li>
               </ul>
+              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.ind.standard.best">A personal or freelance project that needs a proper dashboard</span></p>
               <!-- TODO Mohammed: replace the delivery placeholder with your real delivery time -->
               <p class="pricing-delivery"><strong data-i18n="price.delLabel">Delivery:</strong> <span class="price-placeholder" data-i18n="price.addDelivery">[ Add delivery time ]</span></p>
             </article>
             <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.ind.data.title">Data Analysis & Dashboard</h5>
+              <h5 class="card-title" data-i18n="price.ind.advanced.title">Advanced</h5>
               <!-- TODO Mohammed: replace the price placeholder with your real price -->
-              <p class="pricing-price"><span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
+              <p class="pricing-price"><small data-i18n="price.from">Starting from</small> <span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
               <ul class="pricing-list">
-              <li data-i18n="price.ind.data.i1">Data cleaning and analysis in Excel, SQL or Python</li>
-              <li data-i18n="price.ind.data.i2">Interactive dashboard with clear charts</li>
-              <li data-i18n="price.ind.data.i3">Short summary of what the data shows</li>
+                <li data-i18n="price.ind.advanced.i1">Several data sources combined</li>
+                <li data-i18n="price.ind.advanced.i2">Deeper analysis with more than one dashboard view</li>
+                <li data-i18n="price.ind.advanced.i3">Clear explanation of the results</li>
               </ul>
+              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.ind.advanced.best">A bigger one-off project with messier data</span></p>
               <!-- TODO Mohammed: replace the delivery placeholder with your real delivery time -->
               <p class="pricing-delivery"><strong data-i18n="price.delLabel">Delivery:</strong> <span class="price-placeholder" data-i18n="price.addDelivery">[ Add delivery time ]</span></p>
             </article>
@@ -559,43 +562,58 @@
             <h4 class="pricing-track-title"><span data-i18n="price.biz.title">For companies</span> <small data-i18n="price.biz.sub">Business and team engagements</small></h4>
             <div class="pricing-grid">
             <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.biz.logo.title">Logo Design</h5>
+              <h5 class="card-title" data-i18n="price.biz.starter.title">Starter</h5>
               <!-- TODO Mohammed: replace the price placeholder with your real price -->
-              <p class="pricing-price"><span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
+              <p class="pricing-price"><small data-i18n="price.from">Starting from</small> <span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
               <ul class="pricing-list">
-              <li data-i18n="price.biz.logo.i1">Brand mark or monogram for your business</li>
-              <li data-i18n="price.biz.logo.i2">Delivered in clean vector formats (SVG)</li>
-              <li data-i18n="price.biz.logo.i3">Ready for your website, social profiles and documents</li>
+                <li data-i18n="price.biz.starter.i1">One dataset (Excel or CSV)</li>
+                <li data-i18n="price.biz.starter.i2">Data cleaning</li>
+                <li data-i18n="price.biz.starter.i3">One clear report with key charts</li>
               </ul>
+              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.biz.starter.best">A small team that needs one clear report from its data</span></p>
               <!-- TODO Mohammed: replace the delivery placeholder with your real delivery time -->
               <p class="pricing-delivery"><strong data-i18n="price.delLabel">Delivery:</strong> <span class="price-placeholder" data-i18n="price.addDelivery">[ Add delivery time ]</span></p>
             </article>
             <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.biz.web.title">Website Design</h5>
+              <h5 class="card-title" data-i18n="price.biz.standard.title">Standard</h5>
               <!-- TODO Mohammed: replace the price placeholder with your real price -->
-              <p class="pricing-price"><span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
+              <p class="pricing-price"><small data-i18n="price.from">Starting from</small> <span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
               <ul class="pricing-list">
-              <li data-i18n="price.biz.web.i1">Responsive static website that presents your business</li>
-              <li data-i18n="price.biz.web.i2">Tailored for desktop and mobile</li>
-              <li data-i18n="price.biz.web.i3">Clear way for customers to contact you</li>
+                <li data-i18n="price.biz.standard.i1">Analysis built around your business questions</li>
+                <li data-i18n="price.biz.standard.i2">Interactive dashboard your team can read at a glance</li>
+                <li data-i18n="price.biz.standard.i3">Summary of findings for decision makers</li>
               </ul>
+              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.biz.standard.best">A business that tracks sales or operations and wants a dashboard it can use every week</span></p>
               <!-- TODO Mohammed: replace the delivery placeholder with your real delivery time -->
               <p class="pricing-delivery"><strong data-i18n="price.delLabel">Delivery:</strong> <span class="price-placeholder" data-i18n="price.addDelivery">[ Add delivery time ]</span></p>
             </article>
             <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.biz.data.title">Data Analysis & Dashboard</h5>
+              <h5 class="card-title" data-i18n="price.biz.advanced.title">Advanced</h5>
               <!-- TODO Mohammed: replace the price placeholder with your real price -->
-              <p class="pricing-price"><span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
+              <p class="pricing-price"><small data-i18n="price.from">Starting from</small> <span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></p>
               <ul class="pricing-list">
-              <li data-i18n="price.biz.data.i1">Analysis built around your business questions</li>
-              <li data-i18n="price.biz.data.i2">Dashboard your team can read at a glance</li>
-              <li data-i18n="price.biz.data.i3">Summary of findings for decision makers</li>
+                <li data-i18n="price.biz.advanced.i1">Data from several systems or files combined</li>
+                <li data-i18n="price.biz.advanced.i2">More than one dashboard view for different teams</li>
+                <li data-i18n="price.biz.advanced.i3">Clear explanation of the results</li>
               </ul>
+              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.biz.advanced.best">A company with data in several places that needs one clear view</span></p>
               <!-- TODO Mohammed: replace the delivery placeholder with your real delivery time -->
               <p class="pricing-delivery"><strong data-i18n="price.delLabel">Delivery:</strong> <span class="price-placeholder" data-i18n="price.addDelivery">[ Add delivery time ]</span></p>
             </article>
             </div>
           </div>
+          <div class="pricing-other">
+            <h4 class="pricing-track-title" data-i18n="price.other.title">Also available</h4>
+            <div class="pricing-other-row">
+              <div class="pricing-other-item"><strong data-i18n="price.other.logo">Logo Design</strong>
+                <!-- TODO Mohammed: replace with your real starting price -->
+                <span><small data-i18n="price.from">Starting from</small> <span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></span></div>
+              <div class="pricing-other-item"><strong data-i18n="price.other.web">Website Design</strong>
+                <!-- TODO Mohammed: replace with your real starting price -->
+                <span><small data-i18n="price.from">Starting from</small> <span class="price-placeholder" data-i18n="price.addPrice">[ Add price ]</span></span></div>
+            </div>
+          </div>
+          <p class="pricing-custom"><span data-i18n="price.custom">Have something different in mind? Get in touch.</span> <a href="#contact" data-i18n="nav.contact">Contact</a></p>
         </div>
       </div>
     </section>
@@ -716,8 +734,8 @@
     <img src="" alt="" id="lightbox-img" />
   </div>
 
-  <script src="projects.js?v=20261204c"></script>
-  <script src="testimonials.js?v=20261204c"></script>
-  <script src="script.js?v=20261204c"></script>
+  <script src="projects.js?v=20261204d"></script>
+  <script src="testimonials.js?v=20261204d"></script>
+  <script src="script.js?v=20261204d"></script>
 </body>
 </html>

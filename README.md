@@ -62,9 +62,9 @@ Place these two files in `assets/` before publishing:
 
 ## Pricing plan (inside Services)
 
-The pricing block sits at the bottom of the Services section in `index.html` (`<div class="pricing" id="pricing">`). Two tracks (For individuals, For companies), each with three tiers: Logo Design, Website Design, Data Analysis & Dashboard. Every price and delivery time is a dashed placeholder on purpose. To fill them in, find each `price-placeholder` span and replace it with your real price or delivery time:
+The pricing block sits at the bottom of the Services section in `index.html` (`<div class="pricing" id="pricing">`). Two tracks (For individuals, For companies), each with three scope tiers (Starter, Standard, Advanced) for data analysis and dashboards, plus an "Also available" row for Logo Design and Website Design. Every price and delivery time is a dashed placeholder on purpose, and the text says "Starting from". To fill them in, find each `price-placeholder` span and replace it with your real number:
 
-- Price: the `<span class="price-placeholder" data-i18n="price.addPrice">` inside each `.pricing-price` (6 places, 3 per track).
-- Delivery: the `<span class="price-placeholder" data-i18n="price.addDelivery">` inside each `.pricing-delivery` (6 places, 3 per track).
+- Price: `data-i18n="price.addPrice"` (6 tier cards plus 2 in "Also available").
+- Delivery: `data-i18n="price.addDelivery"` (6 tier cards).
 
-Remove the `data-i18n` attribute from a span once you type your own text there, or edit `price.addPrice` / `price.addDelivery` in `script.js` (EN and AR) to change all of them at once. Then bump the `?v=` version in `index.html`.
+Remove the `data-i18n` attribute from a span once you type your own text there. Or edit `price.addPrice` / `price.addDelivery` in `script.js` (EN and AR) to change all of them at once. If you prefer fixed prices, change "Starting from" (`price.from` in `script.js`). Then bump the `?v=` version in `index.html`.

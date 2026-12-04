@@ -1859,3 +1859,13 @@ html[dir="rtl"] .skill-pill:hover .pill-icon {
 .pricing-track { margin-top: 2rem; }
 .pricing-track-title { font-size: 1.15rem; margin-bottom: 1rem; color: var(--teal); }
 .pricing-track-title small { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); margin-inline-start: 0.5rem; }
+
+.pricing-price small { font-size: 0.85rem; font-weight: 500; color: var(--text-muted); margin-inline-end: 0.35rem; }
+.pricing-best { margin: 0 0 0.9rem; font-size: 0.92rem; color: var(--text-muted); }
+.pricing-best strong { color: var(--text-main); }
+.pricing-other { margin-top: 2.25rem; }
+.pricing-other-row { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; }
+.pricing-other-item { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+.pricing-other-item small { font-size: 0.85rem; color: var(--text-muted); margin-inline-end: 0.35rem; }
+.pricing-custom { margin-top: 1.75rem; color: var(--text-muted); }
+.pricing-custom a { font-weight: 600; margin-inline-start: 0.4rem; }
