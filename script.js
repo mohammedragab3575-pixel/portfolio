@@ -175,6 +175,12 @@ const TRANSLATIONS = {
     "contact.emailPh": "you@example.com",
     "contact.msgPh": "How can I help you?",
     "contact.send": "Send Message",
+    "contact.lblEmail": "Email",
+    "contact.lblPhone": "Phone",
+    "contact.lblWhatsapp": "WhatsApp",
+    "contact.whatsappCta": "Chat on WhatsApp",
+    "contact.subjectLabel": "Subject",
+    "contact.subjectPh": "Subject",
     "contact.sent": "Opening your email client to send the message...",
 
     "footer.bio": "Mohammed Ragab — Data Analyst turning raw numbers into clear decisions.",
@@ -357,6 +363,12 @@ const TRANSLATIONS = {
     "contact.emailPh": "you@example.com",
     "contact.msgPh": "كيف يمكنني مساعدتك؟",
     "contact.send": "إرسال الرسالة",
+    "contact.lblEmail": "البريد الإلكتروني",
+    "contact.lblPhone": "الهاتف",
+    "contact.lblWhatsapp": "واتساب",
+    "contact.whatsappCta": "تحدث معي على واتساب",
+    "contact.subjectLabel": "الموضوع",
+    "contact.subjectPh": "الموضوع",
     "contact.sent": "جاري فتح تطبيق البريد الإلكتروني لإرسال الرسالة...",
 
     "footer.bio": "محمد رجب — محلل بيانات يحوّل الأرقام الخام إلى قرارات واضحة.",
@@ -583,9 +595,10 @@ if (copyEmailBtn) {
     const email = copyEmailBtn.getAttribute("data-email");
     try {
       await navigator.clipboard.writeText(email);
-      copyEmailBtn.textContent = TRANSLATIONS[currentLang]["contact.copied"];
+      const copyLabel = copyEmailBtn.querySelector("span");
+      copyLabel.textContent = TRANSLATIONS[currentLang]["contact.copied"];
       setTimeout(() => {
-        copyEmailBtn.textContent = TRANSLATIONS[currentLang]["contact.copy"];
+        copyLabel.textContent = TRANSLATIONS[currentLang]["contact.copy"];
       }, 2000);
     } catch {
       window.location.href = `mailto:${email}`;
@@ -602,7 +615,8 @@ if (contactForm) {
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
     const message = document.getElementById("message").value.trim();
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const subjectText = document.getElementById("subject").value.trim();
+    const subject = encodeURIComponent(subjectText || `Portfolio Inquiry from ${name}`);
     const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
     formStatus.textContent = TRANSLATIONS[currentLang]["contact.sent"];
     window.location.href = `mailto:mahamed.ragab.ahmed@gmail.com?subject=${subject}&body=${body}`;
