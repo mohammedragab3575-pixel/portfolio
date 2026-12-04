@@ -63,7 +63,7 @@ const TRANSLATIONS = {
     "skills.dash": "Dashboard Reporting",
     "skills.ar": "Arabic (Native)",
     "skills.en": "English (B2)",
-    "skills.exploringBadge": "Currently Exploring",
+    "skills.tabExploring": "Currently Exploring",
 
     "exp.title": "Experience & Training",
     "exp.typeTraining": "Training",
@@ -245,7 +245,7 @@ const TRANSLATIONS = {
     "skills.dash": "تقارير لوحات التحكم",
     "skills.ar": "العربية (اللغة الأم)",
     "skills.en": "الإنجليزية (B2)",
-    "skills.exploringBadge": "أستكشف حالياً",
+    "skills.tabExploring": "أستكشف حالياً",
 
     "exp.title": "الخبرات والتدريب",
     "exp.typeTraining": "تدريب",
@@ -1126,6 +1126,22 @@ var SKILL_INFO = {
     en: "Asking what decision the client or manager needs to make before I build anything, then keeping the report focused on it.",
     ar: "أسأل أولاً عن القرار الذي يحتاج العميل أو المدير إلى اتخاذه قبل أن أبني أي شيء، ثم أُبقي التقرير مركّزاً عليه."
   },
+  agentic: {
+    en: "AI systems that can plan a few steps and use tools on their own to finish a task, instead of only answering one question at a time. I am learning how they work.",
+    ar: "أنظمة ذكاء اصطناعي تستطيع التخطيط لعدة خطوات واستخدام أدوات بنفسها لإنجاز مهمة، بدل الإجابة عن سؤال واحد في كل مرة. أتعلّم كيف تعمل."
+  },
+  automation: {
+    en: "Setting up repetitive work, such as data collection or report updates, to run by itself so it saves time and avoids manual mistakes. I am learning how to apply it to analysis work.",
+    ar: "ضبط الأعمال المتكررة، مثل جمع البيانات أو تحديث التقارير، لتعمل تلقائياً فتوفّر الوقت وتقلّل الأخطاء اليدوية. أتعلّم كيف أطبّقها في أعمال التحليل."
+  },
+  tableau: {
+    en: "A data visualization tool for building interactive charts and dashboards from datasets. I am learning it as another way to present findings.",
+    ar: "أداة لتصوير البيانات تُستخدم لبناء رسوم ولوحات تحكم تفاعلية من مجموعات البيانات. أتعلّمها كطريقة إضافية لعرض النتائج."
+  },
+  pyviz: {
+    en: "NumPy is a Python library for fast math on arrays of numbers. Seaborn is a Python library for drawing statistical charts. I am learning both.",
+    ar: "NumPy مكتبة بايثون لإجراء العمليات الحسابية بسرعة على مصفوفات الأرقام. وSeaborn مكتبة بايثون لرسم المخططات الإحصائية. أتعلّم كليهما."
+  },
   present: {
     en: "Ending an analysis with a clear message: what happened, why it matters, and what to do next.",
     ar: "أنهي كل تحليل برسالة واضحة: ماذا حدث، ولماذا يهم، وماذا نفعل بعد ذلك."
@@ -1212,7 +1228,7 @@ function renderTestimonials() {
   const has = list.length > 0;
   section.hidden = !has;
   if (navLink) navLink.hidden = !has;
-  if (contactTitle) contactTitle.setAttribute("data-num", has ? "09" : "08");
+  if (contactTitle) contactTitle.setAttribute("data-num", has ? "08" : "07");
   container.textContent = "";
   const pick = (v) => (v && typeof v === "object" ? v[currentLang] || v.en || v.ar || "" : v || "");
   list.forEach((t) => {

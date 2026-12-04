@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261204p" />
+  <link rel="stylesheet" href="styles.css?v=20261204r" />
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -255,6 +255,7 @@
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tools" data-i18n="skills.tabTools">Tools</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="languages" data-i18n="skills.tabLang">Languages</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="soft" data-i18n="skills.tabSoft">Soft Skills</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="exploring" data-i18n="skills.tabExploring">Currently Exploring</button>
         </div>
 
         <div class="skills-panel card" id="skills-panel">
@@ -303,19 +304,15 @@
               <span class="skill-pill" data-skill="present" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false"><i data-lucide="presentation" class="pill-icon"></i> <span data-i18n="skills.present">Presenting Findings</span></span>
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Currently Exploring Section -->
-    <section id="exploring" class="section reveal">
-      <div class="container">
-        <h2 class="section-title reveal" data-num="04"><span data-i18n="skills.exploringBadge">Currently Exploring</span></h2>
-        <div class="pill-group">
-          <span class="skill-pill skill-pill-cream"><i data-lucide="bot" class="pill-icon"></i> Agentic AI</span>
-          <span class="skill-pill skill-pill-cream"><i data-lucide="workflow" class="pill-icon"></i> Automation</span>
-          <span class="skill-pill skill-pill-cream"><i data-lucide="bar-chart-2" class="pill-icon"></i> Tableau</span>
-          <span class="skill-pill skill-pill-cream"><i data-lucide="code-2" class="pill-icon"></i> Python (NumPy, Seaborn)</span>
+          <div class="tab-content" id="tab-exploring" role="tabpanel">
+            <div class="pill-group">
+              <span class="skill-pill skill-pill-cream" data-skill="agentic" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false"><i data-lucide="bot" class="pill-icon"></i> Agentic AI</span>
+              <span class="skill-pill skill-pill-cream" data-skill="automation" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false"><i data-lucide="workflow" class="pill-icon"></i> Automation</span>
+              <span class="skill-pill skill-pill-cream" data-skill="tableau" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false"><i data-lucide="bar-chart-2" class="pill-icon"></i> Tableau</span>
+              <span class="skill-pill skill-pill-cream" data-skill="pyviz" tabindex="0" role="button" aria-haspopup="dialog" aria-expanded="false"><i data-lucide="code-2" class="pill-icon"></i> Python (NumPy, Seaborn)</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -323,7 +320,7 @@
     <!-- 5. Experience Section -->
     <section id="experience" class="section">
       <div class="container">
-        <h2 class="section-title reveal" data-num="05"><span data-i18n="exp.title">Experience &amp; Training</span></h2>
+        <h2 class="section-title reveal" data-num="04"><span data-i18n="exp.title">Experience &amp; Training</span></h2>
         <div class="timeline">
           <!-- Entry 1: NTI -->
           <article class="card exp-card">
@@ -425,7 +422,7 @@
     <!-- 6. Services Section -->
     <section id="services" class="section section-alt">
       <div class="container">
-        <h2 class="section-title reveal" data-num="06"><span data-i18n="serv.title">Services</span></h2>
+        <h2 class="section-title reveal" data-num="05"><span data-i18n="serv.title">Services</span></h2>
         <div class="two-col-grid">
           <!-- Service 1: Website Design -->
           <!-- TODO Mohammed: Confirm wording for Website Design service -->
@@ -557,7 +554,7 @@
     <!-- 7. Projects Section -->
     <section id="projects" class="section">
       <div class="container">
-        <h2 class="section-title reveal" data-num="07"><span data-i18n="proj.title">Projects</span></h2>
+        <h2 class="section-title reveal" data-num="06"><span data-i18n="proj.title">Projects</span></h2>
         <div id="projects-container" class="projects-list">
           <!-- Rendered dynamically from projects.js -->
         </div>
@@ -567,7 +564,7 @@
     <!-- 9. Testimonials Section (optional in the brief). Filled from testimonials.js; hidden while that list is empty. -->
     <section id="testimonials" class="section" hidden>
       <div class="container">
-        <h2 class="section-title reveal" data-num="08"><span data-i18n="testi.title">Testimonials</span></h2>
+        <h2 class="section-title reveal" data-num="07"><span data-i18n="testi.title">Testimonials</span></h2>
         <p class="section-subtitle" data-i18n="testi.subtitle">What people I have worked with say.</p>
         <div id="testimonials-container" class="testimonials-grid"></div>
       </div>
@@ -576,7 +573,7 @@
     <!-- 10. Contact Section -->
     <section id="contact" class="section section-alt">
       <div class="container">
-        <h2 class="section-title reveal" data-num="08"><span data-i18n="contact.title">Contact Me</span></h2>
+        <h2 class="section-title reveal" data-num="07"><span data-i18n="contact.title">Contact Me</span></h2>
         <p class="section-subtitle" data-i18n="contact.subtitle">Have a dataset that needs clarity or an entry-level Data Analyst role? Reach out directly.</p>
 
         <div class="ct-grid">
@@ -659,8 +656,8 @@
     <img src="" alt="" id="lightbox-img" />
   </div>
 
-  <script src="projects.js?v=20261204p"></script>
-  <script src="testimonials.js?v=20261204p"></script>
-  <script src="script.js?v=20261204p"></script>
+  <script src="projects.js?v=20261204r"></script>
+  <script src="testimonials.js?v=20261204r"></script>
+  <script src="script.js?v=20261204r"></script>
 </body>
 </html>
