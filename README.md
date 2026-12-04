@@ -1,6 +1,6 @@
 # Mohammed Ragab — Data Analyst Portfolio
 
-A responsive, bilingual (EN/AR) static portfolio website for **Mohammed Ragab**, an entry-level Data Analyst in Cairo, Egypt.
+A responsive, bilingual (EN/AR) static portfolio website for **Mohammed Ragab**, an entry-level Data Analyst.
 
 ## Run Locally
 
