@@ -177,9 +177,12 @@ const TRANSLATIONS = {
     "contact.subjectPh": "Subject",
     "contact.sent": "Opening your email client to send the message...",
 
-    "footer.bio": "Mohammed Ragab — Data Analyst turning raw numbers into clear decisions.",
-    "footer.copy": "© 2026 Mohammed Ragab. All rights reserved.",
-    "footer.top": "Back to top ↑"
+    "footer.connectLabel": "Let's connect",
+    "footer.connectText": "Open to entry-level Data Analyst roles (full-time or internship) and small business data projects.",
+    "footer.whoLabel": "Who I am",
+    "footer.whoText": "I'm Mohammed Ragab, a Statistics and Data Science graduate focused on data cleaning, statistical analysis and dashboards.",
+    "footer.topAria": "Back to top",
+    "footer.copy": "© 2026 Mohammed Ragab. All rights reserved."
   },
   ar: {
     "nav.home": "الرئيسية",
@@ -359,9 +362,12 @@ const TRANSLATIONS = {
     "contact.subjectPh": "الموضوع",
     "contact.sent": "جاري فتح تطبيق البريد الإلكتروني لإرسال الرسالة...",
 
-    "footer.bio": "محمد رجب — محلل بيانات يحوّل الأرقام الخام إلى قرارات واضحة.",
-    "footer.copy": "© 2026 محمد رجب. جميع الحقوق محفوظة.",
-    "footer.top": "العودة للأعلى ↑"
+    "footer.connectLabel": "لنتواصل",
+    "footer.connectText": "متاح لوظائف محلل بيانات للمبتدئين (دوام كامل أو تدريب) ولمشاريع البيانات للأعمال الصغيرة.",
+    "footer.whoLabel": "من أنا",
+    "footer.whoText": "أنا محمد رجب، خريج إحصاء وعلوم بيانات، وأركّز على تنظيف البيانات والتحليل الإحصائي ولوحات التحكم.",
+    "footer.topAria": "العودة للأعلى",
+    "footer.copy": "© 2026 محمد رجب. جميع الحقوق محفوظة."
   }
 };
 
@@ -397,6 +403,9 @@ function applyLanguage(lang) {
     const key = el.getAttribute("data-i18n-alt");
     if (dict[key]) el.setAttribute("alt", dict[key]);
   });
+
+  const bttLabel = document.querySelector(".back-to-top");
+  if (bttLabel) { bttLabel.setAttribute("aria-label", dict["footer.topAria"]); bttLabel.setAttribute("title", dict["footer.topAria"]); }
 
   const navCloseLabel = document.getElementById("nav-close");
   if (navCloseLabel) {
