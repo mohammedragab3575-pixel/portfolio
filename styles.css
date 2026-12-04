@@ -487,34 +487,13 @@ a:hover {
 /* About */
 .about-grid {
   display: grid;
-  grid-template-columns: 1.5fr 0.9fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
   align-items: start;
 }
 
 .about-text p + p {
   margin-top: 1rem;
-}
-
-.info-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.info-list li {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 0.5rem;
-  font-size: 0.95rem;
-}
-
-.info-label {
-  font-weight: 700;
-  color: var(--heading-color);
 }
 
 /* Two-Column Grids */
