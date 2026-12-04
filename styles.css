@@ -1869,3 +1869,6 @@ html[dir="rtl"] .skill-pill:hover .pill-icon {
 .pricing-other-item small { font-size: 0.85rem; color: var(--text-muted); margin-inline-end: 0.35rem; }
 .pricing-custom { margin-top: 1.75rem; color: var(--text-muted); }
 .pricing-custom a { font-weight: 600; margin-inline-start: 0.4rem; }
+
+.btn-icon { flex: none; }
+[dir="rtl"] .btn-icon { order: 2; }
