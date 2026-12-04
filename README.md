@@ -59,3 +59,12 @@ Place these two files in `assets/` before publishing:
 ## Cache busting on every deploy
 
 `index.html` loads `styles.css`, `projects.js`, `testimonials.js` and `script.js` with a `?v=` version (for example `?v=20261204a`). Change that value in all four places whenever any of those files changes, so phones and browsers fetch the new copy instead of an old cached one.
+
+## Pricing plan (inside Services)
+
+The pricing block sits at the bottom of the Services section in `index.html` (`<div class="pricing" id="pricing">`). Two tracks (For individuals, For companies), each with three tiers: Logo Design, Website Design, Data Analysis & Dashboard. Every price and delivery time is a dashed placeholder on purpose. To fill them in, find each `price-placeholder` span and replace it with your real price or delivery time:
+
+- Price: the `<span class="price-placeholder" data-i18n="price.addPrice">` inside each `.pricing-price` (6 places, 3 per track).
+- Delivery: the `<span class="price-placeholder" data-i18n="price.addDelivery">` inside each `.pricing-delivery` (6 places, 3 per track).
+
+Remove the `data-i18n` attribute from a span once you type your own text there, or edit `price.addPrice` / `price.addDelivery` in `script.js` (EN and AR) to change all of them at once. Then bump the `?v=` version in `index.html`.
