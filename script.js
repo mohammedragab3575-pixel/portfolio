@@ -18,7 +18,6 @@ const TRANSLATIONS = {
     "hero.support": "I turn raw data into clear answers using Excel, SQL, Python (pandas, Matplotlib) and Power BI.",
     "hero.viewWork": "View My Work",
     "hero.resume": "Resume",
-    "hero.location": "Cairo, Egypt",
 
     "about.title": "About Me",
     "about.p1": "Raw numbers rarely explain themselves — I help small businesses understand why things go wrong in their data, through clear analysis in Excel, SQL, Python and Power BI that turns raw numbers into decisions. As a Statistics and Data Science graduate, I focus on data cleaning, statistical analysis, and building dashboards that answer real operational questions.",
@@ -28,8 +27,6 @@ const TRANSLATIONS = {
     "about.nameVal": "Mohammed Ragab",
     "about.roleLabel": "Role:",
     "about.roleVal": "Data Analyst",
-    "about.locLabel": "Location:",
-    "about.locVal": "Cairo, Egypt",
     "about.statusLabel": "Availability:",
     "about.statusVal": "Open to Full-Time & Internships",
 
@@ -147,7 +144,6 @@ const TRANSLATIONS = {
     "hero.support": "أحوّل البيانات الخام إلى إجابات واضحة باستخدام Excel وSQL وPython (pandas, Matplotlib) وPower BI.",
     "hero.viewWork": "تصفح أعمالي",
     "hero.resume": "السيرة الذاتية",
-    "hero.location": "القاهرة، مصر",
 
     "about.title": "نبذة عني",
     "about.p1": "نادراً ما تشرح الأرقام الخام نفسها — أساعد الشركات الصغيرة على فهم سبب المشاكل في بياناتها، من خلال تحليل واضح بـ Excel وSQL وPython وPower BI يحوّل الأرقام الخام إلى قرارات. بصفتي خريج الإحصاء وعلوم البيانات، أركز على تنظيف البيانات والتحليل الإحصائي وبناء لوحات التحكم التي تجيب عن أسئلة تشغيلية حقيقية.",
@@ -157,8 +153,6 @@ const TRANSLATIONS = {
     "about.nameVal": "محمد رجب",
     "about.roleLabel": "الدور:",
     "about.roleVal": "محلل بيانات",
-    "about.locLabel": "الموقع:",
-    "about.locVal": "القاهرة، مصر",
     "about.statusLabel": "التفرغ:",
     "about.statusVal": "متاح للدوام الكامل والتدريب",
 
