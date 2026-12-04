@@ -1,6 +1,6 @@
 # Mohammed Ragab — Data Analyst Portfolio
 
-A responsive, bilingual (EN/AR) static portfolio website for **Mohammed Ragab**, an entry-level Data Analyst.
+A responsive, bilingual (EN/AR) static portfolio website for **Mohammed Ragab**, a Data Analyst.
 
 ## Run Locally
 
