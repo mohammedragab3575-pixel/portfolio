@@ -97,11 +97,7 @@ const TRANSLATIONS = {
     "exp.resultLabel": "Result",
 
     "price.title": "Pricing",
-    "price.intro": "Data analysis and dashboards, for individuals and for companies. Prices below are starting points.",
-    "price.from": "Starting from",
-    "price.addPrice": "[ Add price ]",
-    "price.delLabel": "Delivery:",
-    "price.addDelivery": "[ Add delivery time ]",
+    "price.intro": "Data analysis and dashboards, for individuals and for companies.",
     "price.bestLabel": "Best for:",
     "price.ind.title": "For individuals",
     "price.ind.sub": "Personal and single projects",
@@ -283,11 +279,7 @@ const TRANSLATIONS = {
     "exp.resultLabel": "النتيجة",
 
     "price.title": "الأسعار",
-    "price.intro": "تحليل البيانات ولوحات المعلومات، للأفراد وللشركات. الأسعار أدناه نقطة بداية.",
-    "price.from": "تبدأ من",
-    "price.addPrice": "[ أضف السعر ]",
-    "price.delLabel": "مدة التسليم:",
-    "price.addDelivery": "[ أضف مدة التسليم ]",
+    "price.intro": "تحليل البيانات ولوحات المعلومات، للأفراد وللشركات.",
     "price.bestLabel": "مناسب لـ:",
     "price.ind.title": "للأفراد",
     "price.ind.sub": "مشاريع شخصية ومشاريع فردية",
@@ -685,7 +677,9 @@ function handleScrollMotion() {
       dot.classList.toggle("active", progress >= at);
     });
     if (waveMarkerEl) {
-      waveMarkerEl.style.insetInlineStart = `${progress * 100}%`;
+      waveMarkerEl.style.insetInlineStart = document.documentElement.dir === "rtl"
+        ? `clamp(18px, ${progress * 100}%, calc(100% - 18px))`
+        : `${progress * 100}%`;
       waveMarkerEl.textContent = `${Math.round(progress * 100)}%`;
     }
   }

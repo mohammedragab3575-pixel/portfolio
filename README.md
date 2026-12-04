@@ -62,11 +62,6 @@ Place these two files in `assets/` before publishing:
 
 ## Pricing plan (inside Services)
 
-**Status: hidden.** The block is in `index.html` but not shown. To turn it on, delete the word `hidden` from `<div class="pricing" id="pricing" hidden>`, fill in the placeholders below, and bump `?v=`. There is no nav link to it, since it lives inside the Services section.
+The pricing block is visible at the bottom of the Services section in `index.html` (`<div class="pricing" id="pricing">`). It has no prices or delivery times on purpose. Two tracks (For individuals, For companies), each with three scope tiers (Starter, Standard, Advanced) that list what is included and who each tier is best for, plus an "Also available" row (Logo Design, Website Design) and a "get in touch" line.
 
-The pricing block sits at the bottom of the Services section in `index.html` (`<div class="pricing" id="pricing">`). Two tracks (For individuals, For companies), each with three scope tiers (Starter, Standard, Advanced) for data analysis and dashboards, plus an "Also available" row for Logo Design and Website Design. Every price and delivery time is a dashed placeholder on purpose, and the text says "Starting from". To fill them in, find each `price-placeholder` span and replace it with your real number:
-
-- Price: `data-i18n="price.addPrice"` (6 tier cards plus 2 in "Also available").
-- Delivery: `data-i18n="price.addDelivery"` (6 tier cards).
-
-Remove the `data-i18n` attribute from a span once you type your own text there. Or edit `price.addPrice` / `price.addDelivery` in `script.js` (EN and AR) to change all of them at once. If you prefer fixed prices, change "Starting from" (`price.from` in `script.js`). Then bump the `?v=` version in `index.html`.
+To add prices later: put a line like `<p class="pricing-price">From $X</p>` under each tier's `<h5 class="card-title">` and, if you want, a `<p class="pricing-delivery"><strong>Delivery:</strong> N days</p>` after the "Best for" line, then bump the `?v=` version in `index.html`. The classes `.pricing-price` and `.pricing-delivery` need a small CSS rule back in `styles.css` (a margin for the price, a top border for the delivery line). To hide the whole block again, add the word `hidden` to the `<div class="pricing" ...>` tag.
