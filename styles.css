@@ -1513,3 +1513,17 @@ html[dir="rtl"] .skill-pill:hover .pill-icon {
   color: var(--teal);
   box-shadow: 0 6px 16px rgba(18, 130, 162, 0.2);
 }
+
+/* Narrow phones: keep long contact strings (email, phone) inside the card.
+   Scoped to small screens only so desktop rendering is unchanged. */
+@media (max-width: 480px) {
+  .contact-link {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .contact-link span {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+}
