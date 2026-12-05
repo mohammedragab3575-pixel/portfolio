@@ -119,6 +119,22 @@ const TRANSLATIONS = {
     "price.l.pro.i3": "Interactive dashboard",
     "price.l.pro.i4": "One-page summary of the findings",
     "price.l.pro.best": "A small business that wants the whole job done",
+    "price.tab.data": "Data services",
+    "price.tab.design": "Design services",
+    "price.design.intro": "Websites and logos for your brand. Priced per project.",
+    "price.design.web.title": "Website design",
+    "price.design.web.sub": "A clean site that works on phones and in both languages",
+    "price.design.web.i1": "Portfolio, business or landing page",
+    "price.design.web.i2": "Works on mobile and desktop",
+    "price.design.web.i3": "Arabic and English ready",
+    "price.design.web.best": "A portfolio or small business site that needs to look sharp",
+    "price.design.logo.title": "Logo design",
+    "price.design.logo.sub": "A simple logo for your name or brand",
+    "price.design.logo.i1": "A clean, simple mark",
+    "price.design.logo.i2": "Files ready for web and print",
+    "price.design.logo.i3": "Easy to recognise at any size",
+    "price.design.logo.best": "A new brand that needs a mark to start with",
+    "price.tbd": "Quote on request",
     "price.addons.title": "Add to any plan",
     "price.addon.dash": "Interactive Excel or Power BI dashboard",
     "price.addon.py": "Python automation script",
@@ -334,6 +350,22 @@ const TRANSLATIONS = {
     "price.l.pro.i3": "لوحة معلومات تفاعلية",
     "price.l.pro.i4": "ملخص من صفحة واحدة للنتائج",
     "price.l.pro.best": "نشاط صغير يريد إنجاز العمل كله",
+    "price.tab.data": "خدمات البيانات",
+    "price.tab.design": "خدمات التصميم",
+    "price.design.intro": "مواقع ولوجوهات لعلامتك، والسعر على حسب المشروع.",
+    "price.design.web.title": "تصميم مواقع",
+    "price.design.web.sub": "موقع نظيف يشتغل على الموبايل وبالعربي والإنجليزي",
+    "price.design.web.i1": "بورتفوليو أو موقع شركة أو صفحة تعريفية",
+    "price.design.web.i2": "شغال على الموبايل والكمبيوتر",
+    "price.design.web.i3": "جاهز بالعربي والإنجليزي",
+    "price.design.web.best": "بورتفوليو أو موقع صغير محتاج يبان بشكل محترم",
+    "price.design.logo.title": "تصميم لوجو",
+    "price.design.logo.sub": "لوجو بسيط لاسمك أو براندك",
+    "price.design.logo.i1": "لوجو بسيط وواضح",
+    "price.design.logo.i2": "ملفات جاهزة للويب والطباعة",
+    "price.design.logo.i3": "بيبان واضح في أي مقاس",
+    "price.design.logo.best": "براند جديد محتاج علامة يبدأ بيها",
+    "price.tbd": "السعر حسب الطلب",
     "price.addons.title": "أضف إلى أي باقة",
     "price.addon.dash": "لوحة معلومات تفاعلية في Excel أو Power BI",
     "price.addon.py": "سكريبت أتمتة بلغة Python",
@@ -1446,4 +1478,37 @@ renderTestimonials();
     ring.style.transform = "translate(" + rx + "px," + ry + "px)";
     requestAnimationFrame(tick);
   })();
+})();
+
+/* Services tabs: data / design */
+(function () {
+  function initPriceTabs() {
+    var tabs = document.querySelectorAll(".price-tab");
+    var panels = document.querySelectorAll(".price-panel");
+    if (!tabs.length || !panels.length) return;
+    tabs.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = "panel-" + btn.getAttribute("data-tab");
+        tabs.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        panels.forEach(function (p) {
+          var on = p.id === target;
+          p.classList.toggle("active", on);
+          if (on) {
+            p.querySelectorAll(".reveal-item").forEach(function (el) {
+              el.classList.add("visible");
+            });
+          }
+        });
+      });
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPriceTabs);
+  } else {
+    initPriceTabs();
+  }
 })();
