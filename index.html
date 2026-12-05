@@ -20,10 +20,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=20261205e" />
+  <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on")}</script>
+  <link rel="stylesheet" href="styles.css?v=20261205f" />
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
+  <!-- Intro: the MR logo builds itself, then lands in the header -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-stage">
+      <svg class="intro-logo" id="intro-logo" viewBox="0 0 64 64" width="132" height="132">
+        <rect class="il-box" width="64" height="64" rx="14" fill="#1282A2"/>
+        <text class="il-mr" x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="28" fill="#F6F7EB" letter-spacing="-1">MR</text>
+        <rect class="il-bar il-b1" x="14" y="48" width="8" height="4" rx="1" fill="#F0F3BD"/>
+        <rect class="il-bar il-b2" x="26" y="45" width="8" height="7" rx="1" fill="#F0F3BD"/>
+        <rect class="il-bar il-b3" x="38" y="42" width="12" height="10" rx="1" fill="#F0F3BD"/>
+      </svg>
+      <div class="intro-text" id="intro-text">
+        <span class="intro-name" id="intro-name">Mohammed Ragab</span>
+        <span class="intro-role" id="intro-role">Data Analyst</span>
+      </div>
+    </div>
+  </div>
   <!-- Ambient Background Blobs -->
   <div class="bg-blobs" aria-hidden="true">
     <div class="blob blob-1"></div>
@@ -664,6 +681,6 @@
 
   <script src="projects.js?v=20261205e"></script>
   <script src="testimonials.js?v=20261205e"></script>
-  <script src="script.js?v=20261205e"></script>
+  <script src="script.js?v=20261205f"></script>
 </body>
 </html>
