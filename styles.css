@@ -1080,6 +1080,9 @@ main section:nth-of-type(even) .section-title.reveal:not(.visible) {
   object-fit: contain;
 }
 
+.footer-bar { position: relative; border-top: 1px solid rgba(246, 247, 235, 0.12); padding-top: 1.35rem; }
+.footer-bar .footer-icons { border-top: 0; padding-top: 0; }
+.footer-bar .back-to-top { position: absolute; right: 0; top: 1.35rem; }
 .footer-icon-up { background: rgba(246, 247, 235, 0.1); border-radius: 999px; }
 
 .footer-copy {
