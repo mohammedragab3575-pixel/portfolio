@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro-on")}</script>
-  <link rel="stylesheet" href="styles.css?v=20261205g" />
+  <link rel="stylesheet" href="styles.css?v=20261205h" />
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -492,69 +492,49 @@
         <!-- Pricing plan (inside Services). HIDDEN for now: delete the "hidden" attribute on the div below to show it. Prices and delivery times are placeholders on purpose. -->
         <div class="pricing" id="pricing">
           <h3 class="pricing-title" data-i18n="price.title">Pricing</h3>
-          <p class="pricing-intro" data-i18n="price.intro">Data analysis and dashboards, for individuals and for companies. Prices below are starting points.</p>
-          <div class="pricing-track" id="pricing-ind">
-            <h4 class="pricing-track-title"><span data-i18n="price.ind.title">For individuals</span> <small data-i18n="price.ind.sub">Personal and single projects</small></h4>
+          <p class="pricing-intro" data-i18n="price.intro">Data analysis and dashboards, for individuals and for companies.</p>
+          <div class="pricing-track" id="pricing-ladder">
             <div class="pricing-grid">
             <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.ind.starter.title">Starter</h5>
+              <h5 class="card-title" data-i18n="price.l.basic.title">Basic</h5>
+              <p class="price-tag"><span class="price-from" data-i18n="price.from">from</span> <span class="price-amt">$5</span></p>
+              <p class="price-sub" data-i18n="price.l.basic.sub">Clean and organise one sheet</p>
               <ul class="pricing-list">
-                <li data-i18n="price.ind.starter.i1">One dataset (Excel or CSV)</li>
-                <li data-i18n="price.ind.starter.i2">Data cleaning</li>
-                <li data-i18n="price.ind.starter.i3">A few clear charts and a short summary</li>
+                <li data-i18n="price.l.basic.i1">One sheet, up to about 5,000 rows</li>
+                <li data-i18n="price.l.basic.i2">Cleaned and organised in Excel</li>
+                <li data-i18n="price.l.basic.i3">Delivered as an Excel file</li>
               </ul>
-              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.ind.starter.best">A student project, a personal tracker or a quick question about your data</span></p>
+              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.l.basic.best">A messy sheet you need tidy before you use it</span></p>
             </article>
             <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.ind.standard.title">Standard</h5>
+              <h5 class="card-title" data-i18n="price.l.std.title">Standard</h5>
+              <p class="price-tag"><span class="price-from" data-i18n="price.from">from</span> <span class="price-amt">$15</span></p>
+              <p class="price-sub" data-i18n="price.l.std.sub">Basic + an interactive dashboard ($5 + $10)</p>
               <ul class="pricing-list">
-                <li data-i18n="price.ind.standard.i1">Cleaning and analysis in Excel, SQL or Python</li>
-                <li data-i18n="price.ind.standard.i2">Interactive dashboard with filters</li>
-                <li data-i18n="price.ind.standard.i3">Short written summary of the findings</li>
+                <li data-i18n="price.l.std.i1">Everything in Basic</li>
+                <li data-i18n="price.l.std.i2">Interactive dashboard in Excel or Power BI</li>
               </ul>
-              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.ind.standard.best">A personal or freelance project that needs a proper dashboard</span></p>
+              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.l.std.best">One sheet you want to see as clear charts</span></p>
             </article>
-            <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.ind.advanced.title">Advanced</h5>
+            <article class="card pricing-card pricing-card-top">
+              <h5 class="card-title" data-i18n="price.l.pro.title">Premium</h5>
+              <p class="price-tag"><span class="price-amt">$100</span></p>
+              <p class="price-sub" data-i18n="price.l.pro.sub">Full dashboard pack, 5-day delivery</p>
               <ul class="pricing-list">
-                <li data-i18n="price.ind.advanced.i1">Several data sources combined</li>
-                <li data-i18n="price.ind.advanced.i2">Deeper analysis with more than one dashboard view</li>
-                <li data-i18n="price.ind.advanced.i3">Clear explanation of the results</li>
+                <li data-i18n="price.l.pro.i1">Data cleaning</li>
+                <li data-i18n="price.l.pro.i2">Multi-sheet Excel workbook</li>
+                <li data-i18n="price.l.pro.i3">Interactive dashboard</li>
+                <li data-i18n="price.l.pro.i4">One-page summary of the findings</li>
               </ul>
-              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.ind.advanced.best">A bigger one-off project with messier data</span></p>
+              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.l.pro.best">A small business that wants the whole job done</span></p>
             </article>
             </div>
-          </div>
-          <div class="pricing-track" id="pricing-biz">
-            <h4 class="pricing-track-title"><span data-i18n="price.biz.title">For companies</span> <small data-i18n="price.biz.sub">Business and team engagements</small></h4>
-            <div class="pricing-grid">
-            <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.biz.starter.title">Starter</h5>
-              <ul class="pricing-list">
-                <li data-i18n="price.biz.starter.i1">One dataset (Excel or CSV)</li>
-                <li data-i18n="price.biz.starter.i2">Data cleaning</li>
-                <li data-i18n="price.biz.starter.i3">One clear report with key charts</li>
-              </ul>
-              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.biz.starter.best">A small team that needs one clear report from its data</span></p>
-            </article>
-            <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.biz.standard.title">Standard</h5>
-              <ul class="pricing-list">
-                <li data-i18n="price.biz.standard.i1">Analysis built around your business questions</li>
-                <li data-i18n="price.biz.standard.i2">Interactive dashboard your team can read at a glance</li>
-                <li data-i18n="price.biz.standard.i3">Summary of findings for decision makers</li>
-              </ul>
-              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.biz.standard.best">A business that tracks sales or operations and wants a dashboard it can use every week</span></p>
-            </article>
-            <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.biz.advanced.title">Advanced</h5>
-              <ul class="pricing-list">
-                <li data-i18n="price.biz.advanced.i1">Data from several systems or files combined</li>
-                <li data-i18n="price.biz.advanced.i2">More than one dashboard view for different teams</li>
-                <li data-i18n="price.biz.advanced.i3">Clear explanation of the results</li>
-              </ul>
-              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.biz.advanced.best">A company with data in several places that needs one clear view</span></p>
-            </article>
+            <div class="price-addons">
+              <h4 class="pricing-track-title" data-i18n="price.addons.title">Add to any plan</h4>
+              <div class="price-addons-row">
+                <div class="price-addon"><span class="price-addon-amt">+$10</span> <span data-i18n="price.addon.dash">Interactive Excel or Power BI dashboard</span></div>
+                <div class="price-addon"><span class="price-addon-amt">+$5</span> <span data-i18n="price.addon.py">Python automation script</span></div>
+              </div>
             </div>
           </div>
           <div class="pricing-other">
@@ -681,6 +661,6 @@
 
   <script src="projects.js?v=20261205e"></script>
   <script src="testimonials.js?v=20261205e"></script>
-  <script src="script.js?v=20261205g"></script>
+  <script src="script.js?v=20261205h"></script>
 </body>
 </html>
