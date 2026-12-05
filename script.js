@@ -1324,3 +1324,81 @@ renderTestimonials();
     });
   }
 })();
+
+
+// === Intro: header logo builds itself, then flies into the navbar ===
+(function () {
+  const root = document.documentElement;
+  const intro = document.getElementById("intro");
+  if (!intro) return;
+  if (!root.classList.contains("intro-on")) { intro.remove(); return; }
+  const logo = document.getElementById("intro-logo");
+  const text = document.getElementById("intro-text");
+  const dict = (typeof TRANSLATIONS !== "undefined" && TRANSLATIONS[currentLang]) || {};
+  if (dict["hero.name"]) document.getElementById("intro-name").textContent = dict["hero.name"];
+  if (dict["hero.role"]) document.getElementById("intro-role").textContent = dict["hero.role"];
+  let finished = false;
+  function finish() {
+    if (finished) return;
+    finished = true;
+    root.classList.add("intro-done");
+    root.classList.remove("intro-on");
+    intro.remove();
+  }
+  function land() {
+    if (finished) return;
+    const target = document.querySelector(".nav-logo img");
+    const from = logo.getBoundingClientRect();
+    text.classList.add("hide");
+    if (target) {
+      const to = target.getBoundingClientRect();
+      const s = to.width / from.width;
+      logo.style.transformOrigin = "0 0";
+      logo.style.transform = "translate(0,0)";
+      logo.getBoundingClientRect();
+      logo.classList.add("fly");
+      logo.style.transform = "translate(" + (to.left - from.left) + "px," + (to.top - from.top) + "px) scale(" + s + ")";
+    }
+    setTimeout(() => { root.classList.add("intro-done"); intro.classList.add("leaving"); }, 850);
+    setTimeout(finish, 1750);
+  }
+  const t = setTimeout(land, 2300);
+  function skip() { clearTimeout(t); finish(); }
+  intro.addEventListener("click", skip);
+  window.addEventListener("keydown", skip, { once: true });
+  setTimeout(finish, 6000);
+})();
+
+// === Custom cursor: dot + trailing ring, fine pointers only ===
+(function () {
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!fine || prefersReducedMotion) return;
+  const root = document.documentElement;
+  const dot = document.createElement("div");
+  const ring = document.createElement("div");
+  dot.className = "cur-dot"; ring.className = "cur-ring";
+  dot.setAttribute("aria-hidden", "true"); ring.setAttribute("aria-hidden", "true");
+  document.body.append(ring, dot);
+  let x = -100, y = -100, rx = -100, ry = -100, started = false;
+  const HOT = "a, button, [role='button'], summary, label, .skill-pill, .nav-logo, .project-card";
+  const TXT = "input, textarea, select, [contenteditable='true']";
+  window.addEventListener("mousemove", (e) => {
+    x = e.clientX; y = e.clientY;
+    if (!started) { started = true; rx = x; ry = y; root.classList.add("has-cursor", "cur-live"); }
+    dot.style.transform = "translate(" + x + "px," + y + "px)";
+    const el = e.target instanceof Element ? e.target : null;
+    const hot = !!(el && el.closest(HOT));
+    const txt = !!(el && el.closest(TXT));
+    dot.classList.toggle("hot", hot); ring.classList.toggle("hot", hot);
+    dot.classList.toggle("text", txt); ring.classList.toggle("text", txt);
+  }, { passive: true });
+  window.addEventListener("mousedown", () => ring.classList.add("down"));
+  window.addEventListener("mouseup", () => ring.classList.remove("down"));
+  document.addEventListener("mouseleave", () => root.classList.remove("cur-live"));
+  document.addEventListener("mouseenter", () => { if (started) root.classList.add("cur-live"); });
+  (function tick() {
+    rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+    ring.style.transform = "translate(" + rx + "px," + ry + "px)";
+    requestAnimationFrame(tick);
+  })();
+})();
