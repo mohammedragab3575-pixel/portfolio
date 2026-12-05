@@ -2295,3 +2295,7 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor
 @media (prefers-reduced-motion: reduce) {
   .navbar .nav-links, .navbar .nav-links .nav-link { transition-duration: 0.01s !important; transition-delay: 0s !important; }
 }
+
+/* Scroll marker stays hidden at 0% so it never sits on the logo */
+.wave-marker { transition: inset-inline-start 0.08s linear, opacity 0.25s ease; }
+.wave-marker.idle { opacity: 0; }
