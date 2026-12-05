@@ -29,7 +29,6 @@ const TRANSLATIONS = {
     "hero.role": "Data Analyst",
     "hero.roleSub": "Statistics & Data Science Graduate",
     "hero.usp": "I help small businesses understand why things go wrong in their data, through clear analysis in Excel, SQL, Python and Power BI that turns raw numbers into decisions.",
-    "hero.support": "I turn raw data into clear answers using Excel, SQL, Python (pandas, Matplotlib) and Power BI.",
     "hero.viewWork": "View My Work",
     "hero.resume": "Resume",
 
@@ -223,7 +222,6 @@ const TRANSLATIONS = {
     "hero.role": "محلل بيانات",
     "hero.roleSub": "خريج الإحصاء وعلوم البيانات",
     "hero.usp": "أساعد الشركات الصغيرة على فهم سبب المشاكل في بياناتها، من خلال تحليل واضح بـ Excel و‏ SQL و‏ Python و‏ Power BI يحوّل الأرقام الخام إلى قرارات.",
-    "hero.support": "أحوّل البيانات الخام إلى إجابات واضحة باستخدام Excel و‏ SQL و‏ Python (pandas, Matplotlib) و‏ Power BI.",
     "hero.viewWork": "تصفح أعمالي",
     "hero.resume": "السيرة الذاتية",
 
