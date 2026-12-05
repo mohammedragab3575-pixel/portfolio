@@ -489,59 +489,85 @@
             </div>
           </article>
         </div>
-        <!-- Pricing plan (inside Services). HIDDEN for now: delete the "hidden" attribute on the div below to show it. Prices and delivery times are placeholders on purpose. -->
+        <!-- Services: data and design tabs -->
         <div class="pricing" id="pricing">
           <h3 class="pricing-title" data-i18n="price.title">Pricing</h3>
-          <p class="pricing-intro" data-i18n="price.intro">Data analysis and dashboards, for individuals and for companies.</p>
-          <div class="pricing-track" id="pricing-ladder">
-            <div class="pricing-grid">
-            <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.l.basic.title">Basic</h5>
-              <p class="price-tag"><span class="price-from" data-i18n="price.from">from</span> <span class="price-amt">$5</span></p>
-              <p class="price-sub" data-i18n="price.l.basic.sub">Clean and organise one sheet</p>
-              <ul class="pricing-list">
-                <li data-i18n="price.l.basic.i1">One sheet, up to about 5,000 rows</li>
-                <li data-i18n="price.l.basic.i2">Cleaned and organised in Excel</li>
-                <li data-i18n="price.l.basic.i3">Delivered as an Excel file</li>
-              </ul>
-              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.l.basic.best">A messy sheet you need tidy before you use it</span></p>
-            </article>
-            <article class="card pricing-card">
-              <h5 class="card-title" data-i18n="price.l.std.title">Standard</h5>
-              <p class="price-tag"><span class="price-from" data-i18n="price.from">from</span> <span class="price-amt">$15</span></p>
-              <p class="price-sub" data-i18n="price.l.std.sub">Basic + an interactive dashboard ($5 + $10)</p>
-              <ul class="pricing-list">
-                <li data-i18n="price.l.std.i1">Everything in Basic</li>
-                <li data-i18n="price.l.std.i2">Interactive dashboard in Excel or Power BI</li>
-              </ul>
-              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.l.std.best">One sheet you want to see as clear charts</span></p>
-            </article>
-            <article class="card pricing-card pricing-card-top">
-              <h5 class="card-title" data-i18n="price.l.pro.title">Premium</h5>
-              <p class="price-tag"><span class="price-amt">$100</span></p>
-              <p class="price-sub" data-i18n="price.l.pro.sub">Full dashboard pack, 5-day delivery</p>
-              <ul class="pricing-list">
-                <li data-i18n="price.l.pro.i1">Data cleaning</li>
-                <li data-i18n="price.l.pro.i2">Multi-sheet Excel workbook</li>
-                <li data-i18n="price.l.pro.i3">Interactive dashboard</li>
-                <li data-i18n="price.l.pro.i4">One-page summary of the findings</li>
-              </ul>
-              <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.l.pro.best">A small business that wants the whole job done</span></p>
-            </article>
-            </div>
-            <div class="price-addons">
-              <h4 class="pricing-track-title" data-i18n="price.addons.title">Add to any plan</h4>
-              <div class="price-addons-row">
-                <div class="price-addon"><span class="price-addon-amt">+$10</span> <span data-i18n="price.addon.dash">Interactive Excel or Power BI dashboard</span></div>
-                <div class="price-addon"><span class="price-addon-amt">+$5</span> <span data-i18n="price.addon.py">Python automation script</span></div>
+          <div class="price-tabs" role="tablist">
+            <button type="button" class="price-tab active" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="true" data-tab="data" data-i18n="price.tab.data">Data services</button>
+            <button type="button" class="price-tab" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false" data-tab="design" data-i18n="price.tab.design">Design services</button>
+          </div>
+          <div class="price-panel active" id="panel-data" role="tabpanel" aria-labelledby="tab-data">
+            <p class="pricing-intro" data-i18n="price.intro">Start at $5. Add what you need. Prices are starting points.</p>
+  <div class="pricing-track" id="pricing-ladder">
+              <div class="pricing-grid">
+              <article class="card pricing-card">
+                <h5 class="card-title" data-i18n="price.l.basic.title">Basic</h5>
+                <p class="price-tag"><span class="price-from" data-i18n="price.from">from</span> <span class="price-amt">$5</span></p>
+                <p class="price-sub" data-i18n="price.l.basic.sub">Clean and organise one sheet</p>
+                <ul class="pricing-list">
+                  <li data-i18n="price.l.basic.i1">One sheet, up to about 5,000 rows</li>
+                  <li data-i18n="price.l.basic.i2">Cleaned and organised in Excel</li>
+                  <li data-i18n="price.l.basic.i3">Delivered as an Excel file</li>
+                </ul>
+                <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.l.basic.best">A messy sheet you need tidy before you use it</span></p>
+              </article>
+              <article class="card pricing-card">
+                <h5 class="card-title" data-i18n="price.l.std.title">Standard</h5>
+                <p class="price-tag"><span class="price-from" data-i18n="price.from">from</span> <span class="price-amt">$15</span></p>
+                <p class="price-sub" data-i18n="price.l.std.sub">Basic + an interactive dashboard ($5 + $10)</p>
+                <ul class="pricing-list">
+                  <li data-i18n="price.l.std.i1">Everything in Basic</li>
+                  <li data-i18n="price.l.std.i2">Interactive dashboard in Excel or Power BI</li>
+                </ul>
+                <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.l.std.best">One sheet you want to see as clear charts</span></p>
+              </article>
+              <article class="card pricing-card pricing-card-top">
+                <h5 class="card-title" data-i18n="price.l.pro.title">Premium</h5>
+                <p class="price-tag"><span class="price-amt">$100</span></p>
+                <p class="price-sub" data-i18n="price.l.pro.sub">Full dashboard pack, 5-day delivery</p>
+                <ul class="pricing-list">
+                  <li data-i18n="price.l.pro.i1">Data cleaning</li>
+                  <li data-i18n="price.l.pro.i2">Multi-sheet Excel workbook</li>
+                  <li data-i18n="price.l.pro.i3">Interactive dashboard</li>
+                  <li data-i18n="price.l.pro.i4">One-page summary of the findings</li>
+                </ul>
+                <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.l.pro.best">A small business that wants the whole job done</span></p>
+              </article>
+              </div>
+              <div class="price-addons">
+                <h4 class="pricing-track-title" data-i18n="price.addons.title">Add to any plan</h4>
+                <div class="price-addons-row">
+                  <div class="price-addon"><span class="price-addon-amt">+$10</span> <span data-i18n="price.addon.dash">Interactive Excel or Power BI dashboard</span></div>
+                  <div class="price-addon"><span class="price-addon-amt">+$5</span> <span data-i18n="price.addon.py">Python automation script</span></div>
+                </div>
               </div>
             </div>
           </div>
-          <div class="pricing-other">
-            <h4 class="pricing-track-title" data-i18n="price.other.title">Also available</h4>
-            <div class="pricing-other-row">
-              <div class="pricing-other-item"><strong data-i18n="price.other.logo">Logo Design</strong></div>
-              <div class="pricing-other-item"><strong data-i18n="price.other.web">Website Design</strong></div>
+          <div class="price-panel" id="panel-design" role="tabpanel" aria-labelledby="tab-design">
+            <p class="pricing-intro" data-i18n="price.design.intro">Websites and logos for your brand. Priced per project.</p>
+            <div class="pricing-grid pricing-grid-2">
+              <article class="card pricing-card">
+                <h5 class="card-title" data-i18n="price.design.web.title">Website design</h5>
+                <p class="price-tag"><span class="price-tbd" data-i18n="price.tbd">Quote on request</span></p>
+                <p class="price-sub" data-i18n="price.design.web.sub">A clean site that works on phones and in both languages</p>
+                <ul class="pricing-list">
+                  <li data-i18n="price.design.web.i1">Portfolio, business or landing page</li>
+                  <li data-i18n="price.design.web.i2">Works on mobile and desktop</li>
+                  <li data-i18n="price.design.web.i3">Arabic and English ready</li>
+                </ul>
+                <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.design.web.best">A portfolio or small business site that needs to look sharp</span></p>
+              </article>
+              <article class="card pricing-card">
+                <h5 class="card-title" data-i18n="price.design.logo.title">Logo design</h5>
+                <p class="price-tag"><span class="price-tbd" data-i18n="price.tbd">Quote on request</span></p>
+                <p class="price-sub" data-i18n="price.design.logo.sub">A simple logo for your name or brand</p>
+                <ul class="pricing-list">
+                  <li data-i18n="price.design.logo.i1">A clean, simple mark</li>
+                  <li data-i18n="price.design.logo.i2">Files ready for web and print</li>
+                  <li data-i18n="price.design.logo.i3">Easy to recognise at any size</li>
+                </ul>
+                <p class="pricing-best"><strong data-i18n="price.bestLabel">Best for:</strong> <span data-i18n="price.design.logo.best">A new brand that needs a mark to start with</span></p>
+              </article>
             </div>
           </div>
           <p class="pricing-custom"><span data-i18n="price.custom">Have something different in mind? Get in touch.</span> <a href="#contact" data-i18n="nav.contact">Contact</a></p>
