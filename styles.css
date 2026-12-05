@@ -1072,10 +1072,20 @@ main section:nth-of-type(even) .section-title.reveal:not(.visible) {
   outline-offset: 3px;
 }
 
-.footer-icon-mail { background: #1282a2; }
-.footer-icon-wa { background: #1faa59; }
-.footer-icon-in { background: #0a66c2; }
-.footer-icon-gh { background: #182b45; }
+.footer-icon-brand {
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.footer-icon-brand img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 .footer-icon-up { background: rgba(246, 247, 235, 0.1); border-radius: 999px; }
 
 .footer-copy {
