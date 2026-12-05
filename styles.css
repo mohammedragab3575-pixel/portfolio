@@ -2321,5 +2321,6 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor
 .price-panel.active { display: block; animation: priceFade 0.3s ease both; }
 @keyframes priceFade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 .price-tbd { display: inline-block; font-size: 1rem; font-weight: 700; color: var(--teal); border: 1px dashed var(--teal); border-radius: 10px; padding: 0.35rem 0.7rem; }
+.pricing-grid-2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 900px) { .pricing-grid-2 { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .price-panel.active { animation: none; } }
