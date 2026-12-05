@@ -323,7 +323,7 @@ const TRANSLATIONS = {
     "price.l.basic.i3": "التسليم كملف Excel",
     "price.l.basic.best": "شيت غير مرتب تحتاجه نظيفًا قبل استخدامه",
     "price.l.std.title": "القياسية",
-    "price.l.std.sub": "الأساسية + لوحة معلومات تفاعلية ($5 + $10)",
+    "price.l.std.sub": "الأساسية + لوحة معلومات تفاعلية (‎$5 + $10‎)",
     "price.l.std.i1": "كل ما في الأساسية",
     "price.l.std.i2": "لوحة معلومات تفاعلية في Excel أو Power BI",
     "price.l.std.best": "شيت واحد تريد رؤيته في رسوم واضحة",
