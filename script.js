@@ -56,6 +56,8 @@ const TRANSLATIONS = {
     "edu.certTitle": "Verified Credentials",
     "cert.issued": "Issued",
     "cert.verify": "Verify",
+    "cert.preview": "Preview",
+    "cert.alx.alt": "ALX certificate for AI Career Essentials, issued 24 September 2024",
 
     "skills.title": "Skills",
     "skills.tabAnalysis": "Data Analysis",
@@ -287,6 +289,8 @@ const TRANSLATIONS = {
     "edu.certTitle": "شهادات موثقة",
     "cert.issued": "صادر في",
     "cert.verify": "تحقق",
+    "cert.preview": "معاينة",
+    "cert.alx.alt": "شهادة ALX في أساسيات المسار المهني بالذكاء الاصطناعي، صادرة في 24 سبتمبر 2024",
 
     "skills.title": "المهارات",
     "skills.tabAnalysis": "تحليل البيانات",
@@ -1510,5 +1514,29 @@ renderTestimonials();
     document.addEventListener("DOMContentLoaded", initPriceTabs);
   } else {
     initPriceTabs();
+  }
+})();
+
+/* Certificate preview: opens the ALX certificate in the shared lightbox */
+(function () {
+  function initCertPreview() {
+    var triggers = document.querySelectorAll("[data-cert]");
+    if (!triggers.length || typeof openLightbox !== "function") return;
+    triggers.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var item = btn.closest(".cert-item");
+        var img = item ? item.querySelector("img.cert-thumb") : null;
+        openLightbox(
+          "assets/cert-alx-aice.webp",
+          img ? img.alt : "ALX certificate for AI Career Essentials",
+          btn
+        );
+      });
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCertPreview);
+  } else {
+    initCertPreview();
   }
 })();
