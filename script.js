@@ -108,7 +108,7 @@ const TRANSLATIONS = {
     "price.l.basic.i3": "Delivered as an Excel file",
     "price.l.basic.best": "A messy sheet you need tidy before you use it",
     "price.l.std.title": "Standard",
-    "price.l.std.sub": "Basic + an interactive dashboard ($5 + $10)",
+    "price.l.std.sub": "Basic + an interactive dashboard ($5 + $10)",
     "price.l.std.i1": "Everything in Basic",
     "price.l.std.i2": "Interactive dashboard in Excel or Power BI",
     "price.l.std.best": "One sheet you want to see as clear charts",
