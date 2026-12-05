@@ -2299,3 +2299,14 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor
 /* Scroll marker stays hidden at 0% so it never sits on the logo */
 .wave-marker { transition: inset-inline-start 0.08s linear, opacity 0.25s ease; }
 .wave-marker.idle { opacity: 0; }
+
+/* Price ladder: base price plus add-ons */
+.price-tag { margin: 0.25rem 0 0; display: flex; align-items: baseline; gap: 0.4rem; }
+.price-from { color: var(--text-muted); font-size: 0.95rem; }
+.price-amt { font-size: 2.2rem; font-weight: 800; color: var(--teal); line-height: 1; }
+.price-sub { margin: 0.35rem 0 0; color: var(--text-muted); font-size: 0.92rem; }
+.pricing-card-top { border-color: var(--teal); box-shadow: 0 0 0 1px var(--teal); }
+.price-addons { margin-top: 2rem; }
+.price-addons-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; }
+.price-addon { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.6rem 1rem; border: 1px dashed var(--teal); border-radius: 12px; }
+.price-addon-amt { font-weight: 800; color: var(--teal); }
