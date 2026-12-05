@@ -2324,3 +2324,18 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor
 .pricing-grid-2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 900px) { .pricing-grid-2 { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .price-panel.active { animation: none; } }
+
+/* ALX certificate: wide thumbnail that opens the shared lightbox */
+.cert-item-wide { grid-template-columns: 190px 1fr; align-items: start; }
+.cert-open { position: relative; display: block; width: 190px; padding: 0; border: 0; background: none; border-radius: 8px; overflow: hidden; line-height: 0; cursor: pointer; }
+.cert-open .cert-thumb { width: 190px; height: auto; aspect-ratio: 16 / 9; padding: 0; border-radius: 8px; object-fit: cover; background: #001F54; transition: transform var(--transition); }
+.cert-open:hover .cert-thumb, .cert-open:focus-visible .cert-thumb { transform: scale(1.04); }
+.cert-open:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+.cert-open-icon { position: absolute; inset-inline-end: 6px; bottom: 6px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(0, 20, 45, 0.72); color: #ffffff; }
+.cert-open-icon svg { width: 14px; height: 14px; }
+.cert-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1rem; }
+.cert-preview { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+@media (max-width: 480px) {
+  .cert-item-wide { grid-template-columns: 1fr; }
+  .cert-open, .cert-open .cert-thumb { width: 100%; max-width: 320px; }
+}
