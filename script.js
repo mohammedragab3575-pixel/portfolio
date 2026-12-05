@@ -715,6 +715,7 @@ function handleScrollMotion() {
         ? (document.documentElement.dir === "rtl" ? `clamp(18px, ${progress * 100}%, calc(100% - 18px))` : `clamp(24px, ${progress * 100}%, calc(100% - 24px))`)
         : `${progress * 100}%`;
       waveMarkerEl.textContent = `${Math.round(progress * 100)}%`;
+      waveMarkerEl.classList.toggle("idle", progress < 0.01);
     }
   }
   updateNavPill();
