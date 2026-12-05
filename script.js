@@ -1520,16 +1520,17 @@ renderTestimonials();
 /* Certificate preview: opens the ALX certificate in the shared lightbox */
 (function () {
   function initCertPreview() {
-    var triggers = document.querySelectorAll("[data-cert]");
-    if (!triggers.length || typeof openLightbox !== "function") return;
-    triggers.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var item = btn.closest(".cert-item");
-        var img = item ? item.querySelector("img.cert-thumb") : null;
+    var items = document.querySelectorAll(".cert-item-wide");
+    if (!items.length || typeof openLightbox !== "function") return;
+    items.forEach(function (item) {
+      item.addEventListener("click", function (e) {
+        if (e.target.closest("a")) return;
+        var img = item.querySelector("img.cert-thumb");
+        var trigger = item.querySelector(".cert-open") || item;
         openLightbox(
           "assets/cert-alx-aice.webp",
           img ? img.alt : "ALX certificate for AI Career Essentials",
-          btn
+          trigger
         );
       });
     });
