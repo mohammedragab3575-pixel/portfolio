@@ -92,7 +92,7 @@ const TRANSLATIONS = {
     "exp.alxResult": "It left me with stronger problem-solving and digital skills for data roles.",
     "exp.googleRole": "Google Data Analytics Professional Certificate",
     "exp.googleOrg": "Google on Coursera",
-    "exp.googleChallenge": "Turn statistics coursework into an analyst's daily toolkit: spreadsheets, SQL, cleaning and visualisation.",
+    "exp.googleChallenge": "Turning statistics coursework into an analyst's daily toolkit: spreadsheets, SQL, data cleaning and visualisation.",
     "exp.googleA1": "Following the course sequence in order, module by module.",
     "exp.googleA2": "Practising each module's tools on the datasets the course provides.",
     "exp.googleResult": "In progress. The certificate and verification link will be added when the program is complete.",
