@@ -762,18 +762,10 @@ main section:nth-of-type(even) .section-title.reveal:not(.visible) {
 }
 
 .car-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
   margin-top: 1rem;
-}
-
-.car-item h4 {
-  font-size: 0.9rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--teal);
-  margin-bottom: 0.4rem;
 }
 
 .car-item ul {
@@ -1161,8 +1153,7 @@ main section:nth-of-type(even) .section-title.reveal:not(.visible) {
   .hero-grid,
   .about-grid,
   .two-col-grid,
-  .car-grid,
-  .project-card {
+    .project-card {
     grid-template-columns: 1fr;
   }
 
