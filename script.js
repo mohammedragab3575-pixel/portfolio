@@ -526,6 +526,14 @@ function renderProjects() {
           <img src="${p.image}" alt="${p.imageAlt[currentLang]}" class="project-cover" />
         </div>
 
+        ${p.gallery && p.gallery.length ? `
+        <div class="project-gallery">
+          ${p.gallery.map((g) => `
+          <div class="project-gallery-item" tabindex="0" role="button" aria-label="${g.alt[currentLang]}">
+            <img src="${g.src}" alt="${g.alt[currentLang]}" loading="lazy" />
+          </div>`).join("")}
+        </div>` : ""}
+
         <div class="project-body">
           <div class="card-header">
             <span class="badge badge-cream">${p.badge[currentLang]}</span>
@@ -546,7 +554,7 @@ function renderProjects() {
           <p class="project-caveat">${p.caveat[currentLang]}</p>
 
           <div class="project-actions">
-            <a href="${p.workbookUrl}" target="_blank" rel="noopener" class="btn btn-primary">${dict["proj.workbook"]}</a>
+            ${p.workbookUrl ? `<a href="${p.workbookUrl}" target="_blank" rel="noopener" class="btn btn-primary">${dict["proj.workbook"]}</a>` : ""}
             <a href="${p.githubUrl}" target="_blank" rel="noopener" class="btn btn-secondary">${dict["proj.github"]}</a>
           </div>
         </div>
@@ -559,6 +567,18 @@ function renderProjects() {
     const open = () => openLightbox(img.currentSrc || img.src, img.alt);
     wrap.addEventListener("click", open);
     wrap.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
+    });
+  });
+
+  document.querySelectorAll(".project-gallery-item").forEach((item) => {
+    const img = item.querySelector("img");
+    const open = () => openLightbox(img.currentSrc || img.src, img.alt);
+    item.addEventListener("click", open);
+    item.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         open();
